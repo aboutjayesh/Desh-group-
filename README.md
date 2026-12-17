@@ -1,27 +1,20 @@
-# DESH Group — Website redesign concept
+# DESH Group, IIT Bombay
 
-A responsive academic research website for the Devices and System Heterointegration Group at IIT Bombay. Static HTML, CSS and JavaScript; no build step, analytics, account service or backend.
+[View the website](https://aboutjayesh.github.io/Desh-group-/)
 
-## Preview
+A static redesign for the Devices and System Heterointegration Group. The [group’s IIT Bombay site](https://homepages.iitb.ac.in/~veeresh/) is the official source for membership, research, courses and opportunities.
 
-Run `python3 -m http.server 8000` in this directory, then visit http://localhost:8000. The site works on any static host, including GitHub Pages.
+## Maintaining the site
 
-## Hosting on GitHub Pages
+GitHub Pages serves the root of the main branch. No build step is required. For a local preview, run `python3 -m http.server 8000` from the repository root and open http://localhost:8000/. Use HTTP for previewing so that site search can read the other pages.
 
-In this repository, open **Settings → Pages → Build and deployment**, choose **Deploy from a branch**, select **main / (root)**, and save. Once GitHub deploys, the site URL appears in Pages settings.
+- Edit `index.html` to change the four highlights, the three featured stories or the group introduction.
+- Each navigation link opens a separate HTML file. Keep section IDs stable so direct links continue to work. If you add a page, update the shared navigation in all nine HTML files.
+- Search in `script.js` reads the sections under `.story` from the main navigation links on first use. Each searchable section needs a unique ID and an h2 heading.
+- `style.css` controls typography, spacing, colours and responsive layouts. `script.js` also handles the menu, highlight controls, touch gestures and legacy section links.
 
-## Content and design provenance
+## Design and credits
 
-- Existing official group pages: https://homepages.iitb.ac.in/~veeresh/ — research, news, team, teaching, publications and group photos. Public images are linked at their original locations rather than republished in the repository; replace with approved, optimized local copies before an official rollout.
-- IIT Bombay EE faculty profile: https://www.ee.iitb.ac.in/people/faculty/veeresh-deshpande/ — group leader and contact details.
-- MIT Microsystems Technology Laboratories: https://www.mtl.mit.edu/ — inspiration for research-oriented information architecture and news visibility.
-- Jayesh's portfolio: https://aboutjayesh.github.io/ — inspiration for animated typography, subtle scrolling and navigation transitions.
-- The custom DESH mark and interactive conceptual stack drawing are original to this redesign, not official branding or a measured device model. The site is a redesign concept, not an official replacement for the IIT Bombay webpage. Team roles, course listings, publication metadata and the availability of openings should be reviewed by the group prior to adoption.
+The layout draws on [MIT Microsystems Technology Laboratories](https://www.mtl.mit.edu/). The DESH wordmark is a design proposal. The stylesheet prefers an installed copy of Brandon Grotesque and includes [Jost](https://github.com/google/fonts/tree/main/ofl/jost) under the [SIL Open Font License](assets/fonts/OFL.txt). A DESH web font licence would be needed to serve Brandon Grotesque to every visitor.
 
-## Editing
-
-* `index.html` — content, section navigation, and source links.
-* `style.css` — visual identity, layout, responsive styles, motion and accessibility.
-* `script.js` — menu, reveal effects, roster filtering, and interactive chip-stack canvas.
-
-Supports reduced-motion preferences and includes keyboard navigation, semantic content, and responsive layouts.
+The [faculty profile](https://www.ee.iitb.ac.in/people/faculty/veeresh-deshpande/) provides contact details. Selected papers link directly to their DOI records. Local images include DESH figures, portraits, photographs and the IIT Bombay emblem. See [image credits](about.html#credits) for their sources and the CC BY 2.0 credits for the two illustrative wafer photographs. Retain these credits when using the images.

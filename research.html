@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Research | DESH Group, IIT Bombay</title>
+  <meta name="description" content="Oxide semiconductor devices, IC design, advanced packaging and superconducting interconnects at DESH.">
+  <meta name="theme-color" content="#262427">
+  <link rel="preload" href="assets/fonts/Jost.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<header>
+  <div class="nameplate">
+    <div class="container mast">
+      <a class="identity" href="./" aria-label="DESH Group home">
+        <span class="acronym">DESH</span>
+        <span class="interconnect" aria-hidden="true"></span>
+        <span class="longname">Devices and System<br>Heterointegration<br>Group</span>
+      </a>
+      <a class="institute" aria-label="Indian Institute of Technology Bombay" href="https://www.iitb.ac.in/"><img src="assets/img/iitb.webp" alt="" width="55" height="54"><span>Indian Institute<br>of Technology<br>Bombay</span></a>
+      <nav class="utilities" aria-label="Quick links">
+        <button type="button" class="find" aria-expanded="false" aria-controls="search-panel">Site search</button>
+        <a href="about.html#contact">Contact us</a><a href="https://www.ee.iitb.ac.in/">EE IIT Bombay</a>
+      </nav>
+    </div>
+  </div>
+  <div id="search-panel" hidden>
+    <div class="container">
+      <form role="search"><label for="q" class="visually-hidden">Search DESH</label><input id="q" name="q" type="search" autocomplete="off" placeholder="Search research, people and publications"><button type="submit">Search</button><button type="button" class="dismiss" aria-label="Close search">×</button></form>
+      <p role="status" id="matches"></p><ul id="results"></ul>
+    </div>
+  </div>
+  <nav class="navigation" aria-label="Main navigation">
+    <div class="container">
+      <button class="mobile-nav" type="button" aria-expanded="false" aria-controls="menu"><span></span>Menu</button>
+      <ul id="menu">
+        <li><a href="about.html">About us</a><button type="button" class="disclose" aria-expanded="false" aria-label="About us sections" aria-controls="menu-about"></button><ul id="menu-about" class="submenu"><li><a href="about.html">The group</a></li><li><a href="about.html#contact">Contact us</a></li></ul></li>
+        <li><a href="people.html">People</a><button type="button" class="disclose" aria-expanded="false" aria-label="People sections" aria-controls="menu-people"></button><ul id="menu-people" class="submenu"><li><a href="people.html#faculty">Group leader</a></li><li><a href="people.html#engineers">Technology development</a></li><li><a href="people.html#doctoral">PhD students</a></li><li><a href="people.html#masters">MTech and dual degree</a></li><li><a href="people.html#alumni">Alumni</a></li></ul></li>
+        <li><a href="research.html" aria-current="page">Research</a><button type="button" class="disclose" aria-expanded="false" aria-label="Research sections" aria-controls="menu-research"></button><ul id="menu-research" class="submenu"><li><a href="research.html#devices">Memory and logic devices</a></li><li><a href="research.html#circuits">Integrated circuits</a></li><li><a href="research.html#integration">Chiplet integration</a></li><li><a href="research.html#quantum">Quantum hardware</a></li></ul></li>
+        <li><a href="publications.html">Publications</a></li>
+        <li><a href="teaching.html">Teaching</a></li>
+        <li><a href="news.html">News & events</a></li>
+        <li><a href="gallery.html">Group photos</a></li>
+        <li><a href="join.html">Join us</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+<main id="main" class="container inner-page">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="./">DESH Group</a> <span>/</span> Research</nav>
+  <div class="columns">
+    <nav class="side" aria-label="Research sections"><strong>Research</strong><ul><li><a href="#devices">Memory and logic devices</a></li><li><a href="#circuits">IC design</a></li><li><a href="#integration">Chiplet integration</a></li><li><a href="#quantum">Quantum hardware</a></li></ul></nav>
+    <article class="story"><h1>Research</h1>
+
+<section id="devices">
+  <h2>Memory and logic devices</h2>
+  <h3 id="ito">Oxide transistors above silicon CMOS</h3>
+  <p>How much memory can fit above a processor? We fabricate indium tin oxide (ITO) transistors that can be added to the wiring layers above silicon CMOS. An ITO transistor leaks very little current when switched off, which helps a dynamic memory cell hold its charge.</p>
+  <figure class=""><a href="assets/img/ito.webp"><img src="assets/img/ito.webp" alt="An ITO transistor and an enlarged view of its channel" loading=lazy></a><figcaption>Optical micrographs of an ITO transistor fabricated at the IIT Bombay Nanofabrication Facility.</figcaption></figure>
+  <p>We have fabricated devices with gate lengths of approximately 300 nm. We study how processing and surface passivation affect their reliability and how to use these devices in two-transistor memory cells and neuromorphic circuits.</p>
+  <figure class=""><a href="assets/img/oxide.webp"><img src="assets/img/oxide.webp" alt="Cross-section of integrated oxide transistors and silicon logic" loading=lazy></a><figcaption>A proposed monolithic 3D circuit with ITO devices above the silicon logic.</figcaption></figure>
+  <h3 id="memories">Ferroelectric and resistive memory</h3>
+  <figure class="aside-figure"><a href="assets/img/wafer.webp"><img src="assets/img/wafer.webp" alt="A 200 mm wafer under a microscope" loading=lazy></a><figcaption>A 200 mm wafer for FeRAM and RRAM integration on CMOS.</figcaption></figure>
+  <p>A ferroelectric capacitor stores information in the direction of its electric polarization. A resistive memory cell stores it in a change in resistance. We investigate hafnium zirconium oxide capacitors, tunnel junctions, ferroelectric transistors and multilevel resistive memory.</p>
+  <figure class=""><a href="assets/img/memories.webp"><img src="assets/img/memories.webp" alt="Ferroelectric capacitor stack and endurance and retention measurements" loading=lazy></a><figcaption>Device structure and electrical measurements for hafnium zirconium oxide memory.</figcaption></figure>
+  <p>Related papers cover <a href="publications.html#ftj">ferroelectric tunnel junctions</a> and <a href="publications.html#rram">resistive memory</a>.</p>
+</section>
+<section id="circuits">
+  <h2>IC design and technology co-optimization</h2>
+  <p>We use device simulations, compact models and circuit layouts to test how a change in transistor design affects a larger circuit. This work includes gate-all-around (GAA) and complementary FET technologies at the 2 nm node and beyond.</p>
+  <figure class="narrow"><a href="assets/img/layout.webp"><img src="assets/img/layout.webp" alt="Gate-all-around transistor stack with a standard-cell layout" loading=lazy></a><figcaption>Gate-all-around device and standard-cell design for advanced CMOS.</figcaption></figure>
+  <p>We design embedded memory chiplets, RISC-V systems with in-memory computing blocks, and analog neuromorphic circuits. Our designs let us study how much data must move between logic and memory to perform a computation.</p>
+  <figure class=""><a href="assets/img/co-design.webp"><img src="assets/img/co-design.webp" alt="Simulation results, compact model and a RISC-V processor layout" loading=lazy></a><figcaption>The design process from a transistor simulation to a processor layout.</figcaption></figure>
+</section>
+<section id="integration">
+  <h2>Chiplet integration for AI</h2>
+  <p>A chiplet is a separately fabricated die that works with other dies in the same package. We develop multilayer wiring and interposers with vertical connections for 2.5D and 3D packaging. The aim is to connect the memory and computing chiplets designed in the group.</p>
+</section>
+<section id="quantum">
+  <h2>Superconducting interconnects for quantum hardware</h2>
+  <p>Quantum processors and their control circuits need electrical connections that work at cryogenic temperatures. We develop superconducting multilayer wiring, through-silicon vias and flip-chip bonding processes to connect chips vertically.</p>
+  <figure class="narrow"><a href="assets/img/stack.webp"><img src="assets/img/stack.webp" alt="Qubit chip, interposer and redistribution layer in a superconducting module" loading=lazy></a><figcaption>Cross-section of a proposed superconducting multichip module.</figcaption></figure>
+</section>
+    </article>
+  </div>
+</main>
+<footer>
+  <div class="container footer-grid">
+    <p><strong>Devices and System Heterointegration Group</strong><br>Department of Electrical Engineering<br>Indian Institute of Technology Bombay<br>Powai, Mumbai 400076, India</p>
+    <p><strong>Prof. Veeresh Deshpande</strong><br><a href="mailto:veeresh@iitb.ac.in">veeresh@iitb.ac.in</a><br><a href="tel:+912225767418">+91 22 2576 7418</a></p>
+    <p><a href="https://homepages.iitb.ac.in/~veeresh/">DESH at IIT Bombay</a><br><a href="https://scholar.google.com/citations?hl=en&amp;user=HZabJYoAAAAJ">Google Scholar</a><br><a href="about.html#credits">Image credits</a></p>
+  </div>
+</footer>
+</body>
+</html>
