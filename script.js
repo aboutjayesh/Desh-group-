@@ -134,6 +134,151 @@
   panel.querySelector('form').addEventListener('submit', e => { e.preventDefault(); search(); });
   query.addEventListener('input',search);
 
+  // The page always renders in its final state, even when animation APIs are unavailable.
+  const settle = 'cubic-bezier(.22,1,.36,1)';
+  const running = new Set();
+  function move(element, frames, options) {
+    if (reduced.matches || !element.animate) return;
+    const animation = element.animate(frames, {easing:settle, fill:'backwards', ...options});
+    running.add(animation);
+    const clear = () => running.delete(animation);
+    animation.finished.then(clear, clear);
+    return animation;
+  }
+  reduced.addEventListener('change', e => {
+    if (e.matches) for (const animation of running) animation.cancel();
+  });
+
+  // Reveal once, staggering only items that enter the viewport together.
+  if (!reduced.matches && 'IntersectionObserver' in window) {
+    const reveals = new IntersectionObserver(entries => {
+      let order = 0;
+      for (const {target, isIntersecting} of entries) {
+        if (!isIntersecting) continue;
+        reveals.unobserve(target);
+        if (target.matches(':target, :focus-within') || target.closest(':target')) continue;
+        const card = target.matches('.feature');
+        move(target, [
+          {opacity:0, transform:'translateY(' + (card ? 26 : 14) + 'px)'},
+          {opacity:1, transform:'none'}
+        ], {delay:Math.min(order++, 3) * 70, duration:card ? 760 : 560});
+      }
+    }, {rootMargin:'0px 0px -12px'});
+    document.querySelectorAll(
+      '.feature, .introduction, .member, .papers li, .story figure, .story section + section > h2, .story table'
+    ).forEach(el => reveals.observe(el));
+  }
+
+  function swipe(area, act) {
+    let start;
+    area.addEventListener('touchstart', e => {
+      start = e.touches.length === 1 && !e.target.closest('button') ? e.touches[0] : null;
+    }, {passive:true});
+    area.addEventListener('touchcancel', () => { start = null; });
+    area.addEventListener('touchend', e => {
+      if (!start) return;
+      const end = e.changedTouches[0];
+      const dx = end.clientX-start.clientX, dy = end.clientY-start.clientY;
+      if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy)*1.6) {
+        if (e.cancelable) e.preventDefault();
+        act(dx < 0 ? 1 : -1);
+      }
+      start = null;
+    }, {passive:false});
+  }
+
+  // Expand real figures in place. Modified clicks and the original href still open the image.
+  function setupViewer(links) {
+    const dialog = document.createElement('dialog');
+    dialog.className = 'viewer';
+    dialog.setAttribute('aria-label', 'Image viewer');
+    dialog.innerHTML = `
+      <div class="toolbar">
+        <span class="count"></span><a>Open original</a>
+        <button type="button" class="close" aria-label="Close image" autofocus>×</button>
+      </div>
+      <img alt="">
+      <div class="legend">
+        <button type="button" aria-label="Previous image"></button>
+        <p aria-live="polite" aria-atomic="true"></p>
+        <button type="button" aria-label="Next image"></button>
+      </div>`;
+    document.body.append(dialog);
+    const image = dialog.querySelector('img');
+    const [close, back, next] = dialog.querySelectorAll('button');
+    let current, origin, playing;
+    function display(index) {
+      playing?.cancel();
+      current = (index + links.length) % links.length;
+      const link = links[current];
+      const thumb = link.querySelector('img');
+      image.alt = thumb.alt;
+      image.width = thumb.naturalWidth || Number(thumb.getAttribute('width'));
+      image.height = thumb.naturalHeight || Number(thumb.getAttribute('height'));
+      image.style.aspectRatio = 'auto ' + image.width + ' / ' + image.height;
+      image.src = link.href;
+      dialog.querySelector('a').href = link.href;
+      dialog.querySelector('.count').textContent = (current+1) + ' / ' + links.length;
+      dialog.querySelector('p').textContent = link.closest('figure').querySelector('figcaption')?.textContent || image.alt;
+    }
+    function atThumbnail() {
+      const from = links[origin].querySelector('img').getBoundingClientRect();
+      const to = image.getBoundingClientRect();
+      const dx = from.x + from.width/2 - to.x - to.width/2;
+      const dy = from.y + from.height/2 - to.y - to.height/2;
+      return {transform:`translate(${dx}px,${dy}px) scale(${from.width/to.width})`};
+    }
+    function turn(direction) {
+      if (dialog.classList.contains('leaving')) return;
+      display(current + direction);
+      playing = move(image, [
+        {transform:'translateX(' + direction*36 + 'px)',opacity:.25},
+        {transform:'none',opacity:1}
+      ], {duration:350});
+    }
+    function dismiss() {
+      if (dialog.classList.contains('leaving')) return;
+      playing?.cancel();
+      dialog.classList.add('leaving');
+      const end = current === origin ? atThumbnail() : {transform:'scale(.96)',opacity:0};
+      const exit = move(image, [{transform:'none',opacity:1}, end],
+        {duration:220, easing:'cubic-bezier(.4,0,.3,1)',fill:'forwards'});
+      function finish() {
+        dialog.close();
+        dialog.classList.remove('leaving');
+        exit?.cancel();
+      }
+      if (exit) exit.finished.then(finish, finish);
+      else finish();
+    }
+    links.forEach((link, i) => {
+      link.setAttribute('aria-haspopup','dialog');
+      link.addEventListener('click', e => {
+        if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        origin = i;
+        display(i);
+        dialog.showModal();
+        playing = move(image, [atThumbnail(), {transform:'none'}], {duration:440});
+      });
+    });
+    back.addEventListener('click', () => turn(-1));
+    next.addEventListener('click', () => turn(1));
+    close.addEventListener('click', dismiss);
+    dialog.addEventListener('cancel', e => { e.preventDefault(); dismiss(); });
+    dialog.addEventListener('click', e => { if (e.target === dialog) dismiss(); });
+    dialog.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      turn(e.key === 'ArrowRight' ? 1 : -1);
+    });
+    swipe(dialog, turn);
+  }
+  const figures = [...document.querySelectorAll('.story figure > a[href]')].filter(a => a.querySelector('img'));
+  if (figures.length && typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
+    setupViewer(figures);
+  }
+
   // Keep links from the former single-page version working.
   const previous = {about:'about',people:'people',research:'research',publications:'publications',
     teaching:'teaching',news:'news',join:'join',contact:'about#contact'};
@@ -148,14 +293,43 @@
   const slides = [...highlights.querySelectorAll('.slide')];
   const announcer = document.querySelector('#slide-status');
   let active = 0;
+  let curtain;
+  let transitions = [];
   function change(step) {
-    slides[active].hidden = true;
+    // Remove the last wipe immediately on rapid clicks. Only one real slide is focusable.
+    transitions.forEach(animation => animation.cancel());
+    transitions = [];
+    curtain?.remove();
+    const oldSlide = slides[active];
+    oldSlide.hidden = true;
     active = (active + step + slides.length) % slides.length;
     const slide = slides[active];
+    highlights.classList.add('advanced');
     slide.hidden = false;
     if (!reduced.matches && slide.animate) {
-      slide.querySelector('img').animate([{opacity:.3,transform:'translateX('+step*12+'px)'},{opacity:1,transform:'none'}],
-        {duration:300,easing:'ease-out'});
+      const layer = document.createElement('div');
+      curtain = layer;
+      layer.className = oldSlide.className;
+      layer.classList.replace('slide','curtain');
+      if (step < 0) layer.classList.add('reverse');
+      layer.setAttribute('aria-hidden','true');
+      const oldStage = oldSlide.querySelector('.stage').cloneNode(true);
+      layer.append(oldStage);
+      highlights.append(layer);
+      const sweep = {duration:630,easing:'cubic-bezier(.65,0,.18,1)'};
+      const travel = percent => ({transform:'translateX(' + step*percent + '%)'});
+      const wipe = move(layer,[travel(0),travel(-100)],sweep);
+      const remove = () => layer.remove();
+      wipe.finished.then(remove, remove);
+      transitions.push(
+        wipe,
+        move(oldStage,[travel(0),travel(82)],sweep),
+        move(slide.querySelector('img'),[travel(18),travel(0)],sweep),
+        move(slide.querySelector('.caption span'),[
+          {opacity:0,transform:'translateY(17px)'},
+          {opacity:1,transform:'none'}
+        ], {duration:540,delay:95})
+      );
     }
     announcer.textContent = (active+1)+' of '+slides.length+'. '+tidy(slide.textContent);
   }
@@ -168,18 +342,5 @@
     change(e.key === 'ArrowLeft' ? -1 : 1);
     if (onSlide) slides[active].focus({preventScroll:true});
   });
-  let start;
-  highlights.addEventListener('touchstart',e=>{
-    start = e.touches.length === 1 && e.target.closest('.stage') ? e.touches[0] : null;
-  },{passive:true});
-  highlights.addEventListener('touchend',e=>{
-    if (!start) return;
-    const end = e.changedTouches[0];
-    const dx = end.clientX-start.clientX, dy = end.clientY-start.clientY;
-    if (Math.abs(dx)>48 && Math.abs(dx)>Math.abs(dy)*1.6) {
-      if (e.cancelable) e.preventDefault();
-      change(dx<0 ? 1 : -1);
-    }
-    start = null;
-  },{passive:false});
+  swipe(highlights,change);
 })();

@@ -121,7 +121,7 @@ header ul {padding:0;list-style:none}
 .slide-controls .next::before {transform:translateX(-3px) rotate(225deg)}
 .home-content {padding-top:36px;padding-bottom:66px}
 .features,.footer-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gutter)}
-.feature {background:var(--panel);display:block;transition:transform .3s}
+.feature {background:var(--panel);display:block;position:relative}
 .picture {background:white;aspect-ratio:368/211;overflow:hidden}
 .picture img {width:100%;height:100%;object-fit:cover}
 .feature:nth-child(2) img {object-position:50% 38%}
@@ -129,7 +129,6 @@ header ul {padding:0;list-style:none}
 .summary {padding:20px 24px;line-height:1.375}
 .summary h2 {margin-bottom:4px;font-size:1.125rem;line-height:1.5rem}
 .introduction {font-size:2rem;line-height:2.5rem;margin-top:30px}
-@media (hover:hover) {.feature:hover {transform:translateY(-8px)}}
 footer {background:var(--gold);color:black;padding:24px 0 18px}
 footer a:hover {text-decoration-thickness:2px}
 footer .footer-grid>p:last-child {justify-self:end;min-width:170px}
@@ -154,7 +153,7 @@ footer .footer-grid>p:last-child {justify-self:end;min-width:170px}
 .story a,.crumbs a {color:var(--link);text-decoration-color:#9fc8e7;text-decoration-thickness:2px}
 .story a:hover,.crumbs a:hover {color:#165e96;text-decoration-color:#1c75bb}
 .story figure {margin-block:24px}
-.story figure img {max-height:530px;width:auto;margin-inline:auto}
+.story figure img {max-height:530px;margin-inline:auto}
 .story figcaption {text-align:center;color:#525356;font-size:1rem;line-height:1.375;margin-top:10px}
 .story .aside-figure {float:right;width:39%;margin:5px 0 14px 22px}
 .story .narrow {max-width:530px;margin-inline:auto}
@@ -184,6 +183,7 @@ footer .footer-grid>p:last-child {justify-self:end;min-width:170px}
   .disclose {width:56px}
   .submenu {position:static;flex:0 0 100%;border-width:3px}
   .submenu a {padding-left:36px}
+  .expanded .submenu a:is(:hover,:focus-visible) {padding-left:42px}
   .features {gap:16px}
   .summary {padding:18px}
   .columns {gap:4%;grid-template-columns:26% 1fr}
@@ -251,11 +251,131 @@ footer .footer-grid>p:last-child {justify-self:end;min-width:170px}
 }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after {animation:none!important;transition:none!important}
-  .feature:hover {transform:none}
 }
 @media (scripting:none) {
   .mobile-nav,.disclose,.find,.slide-controls {display:none}
   @media (max-width:1023px) {
     #menu {display:block}
   }
+}
+
+/* The four letters enter independently. The rest of the site keeps a steady masthead. */
+:root {
+  --settle: cubic-bezier(.22,1,.36,1);
+  scrollbar-gutter:stable;
+}
+.acronym span {display:inline-block;transform-origin:50% 95%}
+.acronym span:nth-child(2) {--beat:55ms}
+.acronym span:nth-child(3) {--beat:110ms}
+.acronym span:nth-child(4) {--beat:165ms}
+@keyframes letter-in {
+  from {opacity:0;transform:perspective(300px) translateY(52%) rotateX(-72deg) scaleY(.75)}
+  to {opacity:1;transform:perspective(300px) translateY(0) rotateX(0) scaleY(1)}
+}
+@keyframes layers-in {
+  from {clip-path:inset(100% 0 0)}
+  to {clip-path:inset(0)}
+}
+@keyframes rise {
+  from {opacity:0;transform:translateY(15px)}
+  to {opacity:1;transform:translateY(0)}
+}
+@keyframes wafer-in {from {transform:scale(1.09)} to {transform:none}}
+@keyframes wafer-scroll {to {scale:1.09;translate:0 3%}}
+@keyframes panel-in {from {clip-path:inset(0 0 100% 0)} to {clip-path:inset(0)}}
+@keyframes fade-out {to {opacity:0}}
+@keyframes fade-in {from {opacity:0}}
+@media (prefers-reduced-motion:no-preference) {
+  @view-transition {navigation:auto}
+  ::view-transition-group(root) {animation:none}
+  ::view-transition-old(root),::view-transition-new(root) {object-fit:none;object-position:top left}
+  ::view-transition-old(root) {animation:300ms var(--settle) both fade-out}
+  ::view-transition-new(root) {animation:300ms var(--settle) both fade-in}
+  html:has(.side:is(:hover,:focus-within)) {scroll-behavior:smooth}
+  .acronym span {animation:790ms var(--settle) var(--beat,0ms) backwards letter-in}
+  .identity:has(.acronym span) .interconnect {animation:550ms var(--settle) 240ms backwards layers-in}
+  .identity:has(.acronym span) .longname {animation:690ms var(--settle) 180ms backwards rise}
+  .highlights:not(.advanced) .silicon .stage img {animation:1.45s var(--settle) wafer-in}
+  .highlights:not(.advanced) .silicon .caption span {animation:700ms var(--settle) 175ms backwards rise}
+  .story h1 {animation:480ms var(--settle) backwards rise}
+  .mobile-nav span,.disclose::before {transition:transform .24s var(--settle)}
+  .navigation li {transition:background-color .22s}
+  .expanded>.submenu,#search-panel,#menu.open {animation:.29s var(--settle) panel-in}
+  .side a:is(:hover,:focus-visible) {padding-inline:22px 10px}
+  .side a {transition:padding-inline .3s var(--settle),background-color .25s}
+  .submenu a {transition:padding-inline .3s var(--settle),background-color .25s}
+  .submenu a:is(:hover,:focus-visible) {padding-inline:21px 5px}
+  .slide-controls button {transition:scale .24s var(--settle),background-color .25s}
+  .slide-controls button:active {scale:.89}
+  .caption {transition:color .2s}
+  .caption span::after {transition:transform .42s var(--settle)}
+  .picture img {transition:transform .72s var(--settle)}
+  .feature::after,#menu>li::after {
+    content:"";position:absolute;inset:auto 0 0;height:3px;background:var(--ochre);pointer-events:none;
+    transform:scaleX(0);transform-origin:left;transition:transform .42s var(--settle);
+  }
+  #menu>li:has([aria-current])::after,#menu>li:focus-within::after,.feature:focus-visible::after {transform:scaleX(1)}
+  @media (min-width:768px) {
+    @supports (animation-timeline:scroll()) {
+      .highlights .silicon .stage {
+        animation:wafer-scroll linear both;
+        animation-timeline:scroll(root);
+        animation-range:0 620px;
+      }
+      .silicon {overflow:hidden}
+      .silicon .caption {isolation:isolate;background:var(--charcoal)}
+    }
+  }
+  @media (hover:hover) and (pointer:fine) {
+    .feature:hover img {transform:scale(1.055)}
+    .feature:hover::after,#menu>li:hover::after {transform:scaleX(1)}
+    .slide:hover .caption span::after {transform:translateX(6px)}
+    .slide-controls button:hover {scale:1.09}
+  }
+}
+
+/* Moving edge between the two photos. Only the current story is interactive. */
+.highlights {isolation:isolate;overflow:hidden}
+.slide-controls {z-index:2}
+.curtain {position:absolute;inset:0 0 auto;overflow:hidden;pointer-events:none;z-index:1}
+.curtain::after {content:"";position:absolute;top:0;bottom:0;right:0;width:3px;background:var(--ochre)}
+.curtain.reverse::after {left:0;right:auto}
+.curtain .stage {animation:none!important}
+
+/* Figure viewer. The image links still work without the dialog API. */
+.story figure a:has(img) {display:block;cursor:zoom-in}
+html:has(.viewer[open]) {overflow:hidden;scroll-behavior:auto}
+.viewer {
+  border:0;padding:0;margin:auto;width:100%;height:100%;max-width:none;max-height:none;
+  background:transparent;color:white;overflow:auto;overscroll-behavior:contain;
+}
+.viewer::backdrop {background:rgb(21 19 22/.96)}
+.viewer[open] {
+  display:grid;grid-template-rows:64px minmax(80px,1fr) minmax(98px,auto);
+  grid-template-columns:minmax(0,1fr);justify-items:center;align-items:center;
+}
+.viewer .toolbar,.viewer .legend {
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  width:min(1240px,94%);padding-block:10px;
+}
+.viewer .toolbar {color:var(--gold)}
+.viewer .count {margin-right:auto;font-variant-numeric:tabular-nums;letter-spacing:1px}
+.viewer .close {font:300 2.25rem/1 Jost,sans-serif}
+.viewer button {display:grid;place-items:center;width:44px;height:44px;flex:none;color:white}
+.viewer button:is(:hover,:focus-visible) {color:var(--gold);background:rgb(255 255 255/.09)}
+.viewer :focus-visible {outline:2px solid var(--gold);outline-offset:1px}
+.viewer .toolbar,.viewer .legend {align-self:center}
+.viewer img {width:auto;height:auto;max-width:94%;max-height:100%;background:white;user-select:none}
+.viewer .legend {font-size:1.125rem;text-align:center;line-height:1.3;min-height:84px}
+.viewer .legend p {max-width:850px;text-wrap:balance}
+.viewer .legend button::before {content:"";width:13px;height:13px;transform:rotate(45deg);border:solid currentColor;border-width:0 0 3px 3px}
+.viewer .legend button:last-child::before {transform:rotate(225deg)}
+@media (max-width:600px) {
+  .viewer .legend {gap:3px;font-size:1rem;min-height:105px}
+  .viewer[open] {grid-template-rows:64px minmax(80px,1fr) minmax(128px,auto)}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .viewer[open]::backdrop {animation:260ms ease-out backwards fade-in}
+  .viewer[open] :is(.toolbar,.legend) {animation:350ms var(--settle) backwards rise}
+  .viewer.leaving::backdrop,.viewer.leaving :is(.toolbar,.legend) {animation:200ms ease-in both fade-out}
 }

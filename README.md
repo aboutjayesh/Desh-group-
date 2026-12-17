@@ -13,6 +13,15 @@ GitHub Pages serves the root of the main branch. No build step is required. For 
 - Search in `script.js` reads the sections under `.story` from the main navigation links on first use. Each searchable section needs a unique ID and an h2 heading.
 - `style.css` controls typography, spacing, colours and responsive layouts. `script.js` also handles the menu, highlight controls, touch gestures and legacy section links.
 
+## Motion and accessibility
+
+[Jayesh’s portfolio](https://aboutjayesh.github.io/) inspired the letter sequence and the brief page transitions. The directional slide change draws on [Codrops’ motion reveal slideshow](https://tympanus.net/codrops/2018/07/26/motion-reveal-slideshow/). The animations use native browser features with no animation library.
+
+- Slide changes are manual. Use the arrow controls, left and right arrow keys, or swipe horizontally.
+- Select a figure on the research or group photos page to open the viewer. Use Escape to close it. The original file link remains available.
+- The device’s reduced motion preference disables the animated transitions. Browsers without cross-document view transitions use ordinary page navigation.
+- When replacing an image, update its HTML width and height in the same proportions to reserve space before loading. Update the stylesheet and script version query in the HTML when releasing changes to those files.
+
 ## Design and credits
 
 The layout draws on [MIT Microsystems Technology Laboratories](https://www.mtl.mit.edu/). The DESH wordmark is a design proposal. The stylesheet prefers an installed copy of Brandon Grotesque and includes [Jost](https://github.com/google/fonts/tree/main/ofl/jost) under the [SIL Open Font License](assets/fonts/OFL.txt). A DESH web font licence would be needed to serve Brandon Grotesque to every visitor.
