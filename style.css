@@ -379,3 +379,35 @@ html:has(.viewer[open]) {overflow:hidden;scroll-behavior:auto}
   .viewer[open] :is(.toolbar,.legend) {animation:350ms var(--settle) backwards rise}
   .viewer.leaving::backdrop,.viewer.leaving :is(.toolbar,.legend) {animation:200ms ease-in both fade-out}
 }
+
+/* People: the leader and engineers stay visible above the three expandable lists. */
+.people-directory .story h1 {margin-bottom:14px}
+.roster-summary {line-height:1.5;padding-bottom:10px}
+.roster-summary strong {font-weight:600}
+.people-directory .side a[aria-current="location"] {
+  background:var(--panel);box-shadow:inset 4px 0 var(--ochre);font-weight:600;
+}
+@media (min-width:768px) and (min-height:440px) {
+  .people-directory .side {position:sticky;top:20px;align-self:start}
+}
+.people-directory .story .people-group {padding-top:0;margin-top:18px}
+.people-directory .story .people-group + .people-group {margin-top:0}
+.people-group:last-child {border-bottom:1px solid var(--panel)}
+.people-group summary {
+  cursor:pointer;list-style:none;display:flex;align-items:center;
+  justify-content:space-between;gap:18px;padding:16px 14px 16px 0;
+}
+.people-group summary::-webkit-details-marker {display:none}
+.people-group summary h2 {margin:0;font-size:1.5rem}
+.people-group summary::after {
+  content:"";width:11px;height:11px;flex:none;border-right:2px solid;
+  border-bottom:2px solid;transform:translateY(-3px) rotate(45deg);
+}
+.people-group details[open] summary::after {transform:translateY(3px) rotate(225deg)}
+.people-group details[open] summary,.people-group summary:hover {color:#70672e}
+.people-group summary:focus-visible {outline:3px solid var(--link);outline-offset:2px}
+.people-group .roster {padding-bottom:12px}
+@media (prefers-reduced-motion:no-preference) {
+  .people-group summary::after {transition:transform .23s var(--settle)}
+  .people-group details[open] .roster {animation:.32s var(--settle) rise}
+}

@@ -75,6 +75,68 @@
     else if (!panel.hidden) showSearch(false);
   });
 
+  // Count the current profiles only. The static HTML also supplies a no-script summary.
+  const directory = document.querySelector('.people-directory');
+  if (directory) {
+    const totals = {};
+    for (const group of directory.querySelectorAll('.story section:not(#alumni)')) {
+      totals[group.id] = group.querySelectorAll('.member').length;
+    }
+    totals.students = totals.doctoral + totals['project-students'];
+    totals.total = totals.faculty + totals.engineers + totals.students;
+    for (const field of directory.querySelectorAll('[data-count]')) {
+      field.textContent = totals[field.dataset.count];
+    }
+
+    const groups = [...directory.querySelectorAll('.people-group')];
+    const sidebar = directory.querySelectorAll('.side a');
+    const targetFor = hash => hash === '#masters' ? '#project-students' : hash;
+    function selectGroup(hash) {
+      for (const group of groups) {
+        group.querySelector('details').open = '#' + group.id === hash;
+      }
+      for (const link of sidebar) {
+        if (link.hash === hash) link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      }
+    }
+
+    // Open the requested panel before the browser measures the anchor position.
+    function followLocation() {
+      const hash = targetFor(location.hash);
+      selectGroup(hash);
+      if (hash !== location.hash) {
+        history.replaceState(history.state, '', hash);
+        document.getElementById(hash.slice(1)).scrollIntoView();
+      }
+    }
+    followLocation();
+    window.addEventListener('hashchange', followLocation);
+    window.addEventListener('pageshow', e => { if (e.persisted) followLocation(); });
+    document.addEventListener('click', e => {
+      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const link = e.target.closest('a[href]');
+      if (link && link.origin === location.origin && link.pathname === location.pathname && link.hash) {
+        selectGroup(targetFor(link.hash));
+      }
+    });
+    for (const group of groups) {
+      const summary = group.querySelector('summary');
+      summary.addEventListener('click', e => {
+        e.preventDefault();
+        const opening = !group.querySelector('details').open;
+        const hash = opening ? '#' + group.id : '';
+        selectGroup(hash);
+        history.replaceState(history.state, '', location.pathname + location.search + hash);
+        // Closing a long preceding group can move the selected heading off screen.
+        const top = summary.getBoundingClientRect().top;
+        if (opening && (top < 0 || top > innerHeight * .5)) {
+          group.scrollIntoView({behavior: reduced.matches ? 'instant' : 'smooth'});
+        }
+      });
+    }
+  }
+
   // Index the actual page content on demand. No visitor queries leave the site.
   let index;
   const tidy = s => s.replace(/\s+/g, ' ').trim();

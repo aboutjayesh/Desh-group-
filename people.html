@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>People | DESH Group, IIT Bombay</title>
-  <meta name="description" content="The DESH research group, technology development engineers, doctoral students and alumni.">
+  <meta name="description" content="The DESH research group, technology development engineers, PhD students, project students and alumni.">
   <meta name="theme-color" content="#262427">
   <link rel="preload" href="assets/fonts/Jost.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=motion-1">
-  <script defer src="script.js?v=motion-1"></script>
+  <link rel="stylesheet" href="style.css?v=people-1">
+  <script defer src="script.js?v=people-1"></script>
 </head>
 <body>
 <a href="#main" class="skip">Skip to content</a>
@@ -38,7 +38,7 @@
       <button class="mobile-nav" type="button" aria-expanded="false" aria-controls="menu"><span></span>Menu</button>
       <ul id="menu">
         <li><a href="about.html">About us</a><button type="button" class="disclose" aria-expanded="false" aria-label="About us sections" aria-controls="menu-about"></button><ul id="menu-about" class="submenu"><li><a href="about.html">The group</a></li><li><a href="about.html#contact">Contact us</a></li></ul></li>
-        <li><a href="people.html" aria-current="page">People</a><button type="button" class="disclose" aria-expanded="false" aria-label="People sections" aria-controls="menu-people"></button><ul id="menu-people" class="submenu"><li><a href="people.html#faculty">Group leader</a></li><li><a href="people.html#engineers">Technology development</a></li><li><a href="people.html#doctoral">PhD students</a></li><li><a href="people.html#masters">MTech and dual degree</a></li><li><a href="people.html#alumni">Alumni</a></li></ul></li>
+        <li><a href="people.html" aria-current="page">People</a><button type="button" class="disclose" aria-expanded="false" aria-label="People sections" aria-controls="menu-people"></button><ul id="menu-people" class="submenu"><li><a href="people.html#faculty">Group leader</a></li><li><a href="people.html#engineers">Technology development</a></li><li><a href="people.html#doctoral">PhD students</a></li><li><a href="people.html#project-students">Project students</a></li><li><a href="people.html#alumni">Alumni</a></li></ul></li>
         <li><a href="research.html">Research</a><button type="button" class="disclose" aria-expanded="false" aria-label="Research sections" aria-controls="menu-research"></button><ul id="menu-research" class="submenu"><li><a href="research.html#devices">Memory and logic devices</a></li><li><a href="research.html#circuits">Integrated circuits</a></li><li><a href="research.html#integration">Chiplet integration</a></li><li><a href="research.html#quantum">Quantum hardware</a></li></ul></li>
         <li><a href="publications.html">Publications</a></li>
         <li><a href="teaching.html">Teaching</a></li>
@@ -51,9 +51,10 @@
 </header>
 <main id="main" class="container inner-page">
   <nav class="crumbs" aria-label="Breadcrumb"><a href="./">DESH Group</a> <span>/</span> People</nav>
-  <div class="columns">
-    <nav class="side" aria-label="People sections"><strong>People</strong><ul><li><a href="#faculty">Group leader</a></li><li><a href="#engineers">Technology development engineers</a></li><li><a href="#doctoral">PhD students</a></li><li><a href="#masters">MTech and dual-degree students</a></li><li><a href="#alumni">Alumni</a></li></ul></nav>
+  <div class="columns people-directory">
+    <nav class="side" aria-label="People sections"><strong>People</strong><ul><li><a href="#faculty">Group leader</a></li><li><a href="#engineers">Technology development engineers</a></li><li><a href="#doctoral">PhD students</a></li><li><a href="#project-students">Project students</a></li><li><a href="#alumni">Alumni</a></li></ul></nav>
     <article class="story"><h1>People</h1>
+<p class="roster-summary">The DESH Group has <strong><span data-count="total">12</span> members</strong>. Prof. Veeresh Deshpande leads a team of <a href="#engineers"><span data-count="engineers">2</span> technology development engineers</a> and <strong><span data-count="students">9</span> students</strong>, including <a href="#doctoral"><span data-count="doctoral">5</span> PhD students</a> and <a href="#project-students"><span data-count="project-students">4</span> project students</a>.</p>
 <section id="faculty"><h2>Group leader</h2>
 <div class="member lead"><img src="assets/img/veeresh.webp" alt="" loading=lazy><div><h3>Prof. Veeresh Deshpande</h3><p>Associate Professor, Electrical Engineering, IIT Bombay. Prof. Deshpande earned his PhD in applied physics at CEA-Leti, France. He has worked at IBM, imec and Helmholtz-Zentrum Berlin. <a href="https://www.ee.iitb.ac.in/people/faculty/veeresh-deshpande/">Faculty profile</a></p></div></div>
 </section>
@@ -61,22 +62,39 @@
 <div class="member"><img src="assets/img/sandeep_k.webp" alt="" loading=lazy><div><h3>Sandeep Kumar</h3><p>Integrated circuits for embedded resistive RAM arrays.</p></div></div>
 <div class="member"><img src="assets/img/sai_s.webp" alt="" loading=lazy><div><h3>Sai Shubham</h3><p>Embedded DRAM circuits for in-memory computing with ITO transistors.</p></div></div>
 </section>
-<section id="doctoral"><h2>PhD students</h2>
+<section id="doctoral" class="people-group">
+  <details name="people">
+    <summary><h2>PhD students</h2></summary>
+    <div class="roster">
 <div class="member"><img src="assets/img/aakash.webp" alt="" loading=lazy><div><h3>Aakash Deshpande</h3><p>Fabrication and electrical characterization of ITO transistors for embedded DRAM and in-memory computing.</p></div></div>
 <div class="member"><img src="assets/img/amit_k.webp" alt="" loading=lazy><div><h3>Amit Kumar</h3><p>Digital circuit design for in-memory computing chiplets.</p></div></div>
 <div class="member"><img src="assets/img/harshitha.webp" alt="" loading=lazy><div><h3>Harshitha Gangu</h3><p>Circuit design using emerging embedded memories for neuromorphic and in-memory computing.</p></div></div>
 <div class="member"><img src="assets/img/hanif.webp" alt="" loading=lazy><div><h3>Md. Hanif Ali</h3><p>Ferroelectric capacitors based on hafnium zirconium oxide.</p></div></div>
 <div class="member"><img src="assets/img/nihal.webp" alt="" loading=lazy><div><h3>Nihal Raut</h3><p>Ferroelectric tunnel junctions and field-effect transistors based on hafnium zirconium oxide.</p></div></div>
+    </div>
+  </details>
 </section>
-<section id="masters"><h2>MTech and dual-degree students</h2>
+<section id="project-students" class="people-group">
+  <details name="people">
+    <summary><h2>Project students</h2></summary>
+    <div class="roster">
 <div class="member"><img src="assets/img/ranie.webp" alt="" loading=lazy><div><h3>Ranie</h3><p>Device simulations, compact models and electrical measurements of ITO transistors.</p></div></div>
 <div class="member"><img src="assets/img/gunanjan_r.webp" alt="" loading=lazy><div><h3>Gunanjan Reddy</h3><p>Design and technology co-optimization for 18A and 2 nm gate-all-around technologies.</p></div></div>
 <div class="member"><img src="assets/img/shahrukh_u.webp" alt="" loading=lazy><div><h3>Shahrukh Uddin</h3><p>Digital design for on-chip communication between memory and processor cores.</p></div></div>
 <div class="member"><img src="assets/img/vatika_j.webp" alt="" loading=lazy><div><h3>Vatika Jhanjee</h3><p>Sense amplifiers and memory arrays for embedded ferroelectric memories.</p></div></div>
+    </div>
+  </details>
 </section>
-<section id="alumni"><h2>Alumni</h2><h3>Class of 2023–24</h3>
+<section id="alumni" class="people-group">
+  <details name="people">
+    <summary><h2>Alumni</h2></summary>
+    <div class="roster">
+<h3>Class of 2023–24</h3>
 <p>Jay Vijay Sonawane (dual degree), Anki Reddy Sai Praveen, Kanigiri Abhishek, Raginee Kumari, Srustu Madhusudhan, S Praveen and CTR Namratha (MTech).</p>
-<p><a href="https://homepages.iitb.ac.in/~veeresh/Current%20members.html">IIT Bombay group directory</a> · <a href="https://homepages.iitb.ac.in/~veeresh/Past_members.html">Alumni archive</a></p></section>
+<p><a href="https://homepages.iitb.ac.in/~veeresh/Current%20members.html">IIT Bombay group directory</a> · <a href="https://homepages.iitb.ac.in/~veeresh/Past_members.html">Alumni archive</a></p>
+    </div>
+  </details>
+</section>
     </article>
   </div>
 </main>
