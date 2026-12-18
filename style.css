@@ -400,10 +400,16 @@ html:has(.viewer[open]) {overflow:hidden;scroll-behavior:auto}
 
 /* Research: separate the four areas and the two device topics within the first. */
 .research-page .story > section {
+  margin-top:0;
   border-top:3px solid var(--charcoal);
-  padding-top:clamp(16px,2vw,24px);
+  background-color:white;
+  padding:clamp(20px,2.25vw,28px) clamp(18px,2.5vw,32px) clamp(36px,4.5vw,56px);
 }
-.research-page .story > section + section {margin-top:clamp(40px,5vw,64px)}
+.research-page .story > section:nth-of-type(odd) {
+  background-color:#f6f3e3;
+  background-color:color-mix(in srgb,var(--gold) 22%,white);
+}
+.research-page .story > section > :last-child {margin-bottom:0}
 .research-page .story h2 {font-weight:550;text-wrap:balance;margin-bottom:.85rem}
 .research-page .story h3 {font-size:1.3rem;font-weight:550;text-wrap:balance;margin-bottom:.55rem}
 .research-page .story h3 ~ h3 {
@@ -420,6 +426,7 @@ html:has(.viewer[open]) {overflow:hidden;scroll-behavior:auto}
   .research-page .memory-intro {grid-template-columns:1fr;gap:16px}
 }
 @media (max-width:767px) {
+  .research-page .story > section {margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter)}
   .research-page .story h2 {font-size:1.5rem}
   .research-page .story h3 {font-size:1.2rem}
 }
