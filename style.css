@@ -259,8 +259,10 @@ footer .footer-grid>p:last-child {justify-self:end;min-width:170px}
   .story :is(th,td) {padding:8px 6px}
   .story h1 {font-size:2rem}
 }
+@media (max-width:420px) {
+  .utilities a,.find {font-size:clamp(11px,3.45vw,.75rem);letter-spacing:.25px}
+}
 @media (max-width:360px) {
-  .utilities a,.find {font-size:.72rem;letter-spacing:.25px}
   .identity {gap:6px}
   .institute img {width:37px}
   .mast-space {min-height:max(36px,2.2125rem)}
