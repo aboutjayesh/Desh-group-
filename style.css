@@ -61,6 +61,11 @@ header ul {padding:0;list-style:none}
   text-transform:uppercase;letter-spacing:1px;font-size:.875rem;font-weight:620;line-height:1.15;
 }
 .utilities a:hover,.utilities button:hover {color:white}
+/* Compact header while the two brand marks are under review. */
+.nameplate > .utilities {align-items:center;flex-wrap:wrap;row-gap:0}
+.nameplate > .utilities > a {display:inline-flex;align-items:center;min-height:44px}
+.nameplate > .utilities > .find {min-height:44px}
+.nameplate > .utilities > a:first-child {margin-right:auto}
 .navigation {color:white;background:var(--black);position:relative;z-index:5}
 .navigation .container {padding-inline:.75rem}
 #menu {display:flex;justify-content:space-between}
