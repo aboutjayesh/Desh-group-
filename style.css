@@ -47,6 +47,8 @@ header ul {padding:0;list-style:none}
   display:grid;grid-template-columns:1fr auto;grid-template-rows:54px auto;
   min-height:125px;padding-top:23px;padding-bottom:16px;align-items:center;
 }
+/* Reserve the original logo space until the artwork is ready. */
+.mast-space {grid-row:1/3;height:1em;font-size:4.5rem}
 .identity {display:inline-flex;align-items:center;justify-self:start;gap:16px;grid-row:1/3}
 .acronym {color:var(--ochre);font-size:4.5rem;font-weight:700;letter-spacing:-.035em;line-height:1}
 .longname {font-size:1rem;font-weight:700;line-height:1.18;text-transform:uppercase;letter-spacing:.045em}
@@ -56,16 +58,11 @@ header ul {padding:0;list-style:none}
 }
 .institute {justify-self:end;display:flex;align-items:center;gap:11px;font-weight:600;line-height:1.01;font-size:1rem}
 .institute img {width:55px;filter:brightness(0) invert(1)}
-.utilities {justify-self:end;display:flex;gap:24px;align-self:end;color:var(--gold)}
+.utilities {grid-row:2;justify-self:end;display:flex;gap:24px;align-self:end;color:var(--gold)}
 .utilities a,.find,.mobile-nav,#menu>li>a,.summary h2,.side strong {
   text-transform:uppercase;letter-spacing:1px;font-size:.875rem;font-weight:620;line-height:1.15;
 }
 .utilities a:hover,.utilities button:hover {color:white}
-/* Compact header while the two brand marks are under review. */
-.nameplate > .utilities {align-items:center;flex-wrap:wrap;row-gap:0}
-.nameplate > .utilities > a {display:inline-flex;align-items:center;min-height:44px}
-.nameplate > .utilities > .find {min-height:44px}
-.nameplate > .utilities > a:first-child {margin-right:auto}
 .navigation {color:white;background:var(--black);position:relative;z-index:5}
 .navigation .container {padding-inline:.75rem}
 #menu {display:flex;justify-content:space-between}
@@ -207,7 +204,7 @@ footer .footer-grid>p:last-child {justify-self:end;min-width:170px}
   .story {font-size:1.125rem}
   .member.lead img {width:140px}
   .longname {font-size:.875rem}
-  .acronym {font-size:3.75rem}
+  .acronym,.mast-space {font-size:3.75rem}
   .identity {gap:12px}
   .utilities {gap:16px}
 }
@@ -216,7 +213,8 @@ footer .footer-grid>p:last-child {justify-self:end;min-width:170px}
   .identity {grid-row:1;gap:9px}
   .interconnect {width:6px;height:36px}
   .longname {font-size:.75rem;letter-spacing:.02em}
-  .acronym {font-size:3rem}
+  .acronym,.mast-space {font-size:3rem}
+  .mast-space {grid-row:1;min-height:41px}
   .institute {font-size:.8125rem;gap:7px}
   .institute img {width:42px}
   .utilities {grid-column:1/-1;justify-self:center;gap:20px}
@@ -244,7 +242,8 @@ footer .footer-grid>p:last-child {justify-self:end;min-width:170px}
   .institute span {display:none}
   .institute img {width:45px}
   .longname {font-size:clamp(.625rem,2.7vw,.75rem)}
-  .acronym {font-size:clamp(2rem,10vw,3rem)}
+  .acronym,.mast-space {font-size:clamp(2rem,10vw,3rem)}
+  .mast-space {min-height:max(44px,2.2125rem)}
   .interconnect {height:32px}
   .utilities {justify-self:stretch;justify-content:space-between;gap:8px}
   .utilities a,.find {letter-spacing:.65px;font-size:.75rem}
@@ -260,13 +259,11 @@ footer .footer-grid>p:last-child {justify-self:end;min-width:170px}
   .story :is(th,td) {padding:8px 6px}
   .story h1 {font-size:2rem}
 }
-@media (max-width:450px) {
-  .nameplate > .utilities {padding-inline:3.25vw;column-gap:2.4vw}
-  .utilities a,.find {font-size:clamp(11px,3.45vw,.75rem);letter-spacing:0}
-}
 @media (max-width:360px) {
+  .utilities a,.find {font-size:.72rem;letter-spacing:.25px}
   .identity {gap:6px}
   .institute img {width:37px}
+  .mast-space {min-height:max(36px,2.2125rem)}
 }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after {animation:none!important;transition:none!important}
