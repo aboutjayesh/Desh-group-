@@ -260,8 +260,11 @@ footer .footer-grid>p:last-child {justify-self:end;min-width:170px}
   .story :is(th,td) {padding:8px 6px}
   .story h1 {font-size:2rem}
 }
+@media (max-width:450px) {
+  .nameplate > .utilities {padding-inline:3.25vw;column-gap:2.4vw}
+  .utilities a,.find {font-size:clamp(11px,3.45vw,.75rem);letter-spacing:0}
+}
 @media (max-width:360px) {
-  .utilities a,.find {font-size:.72rem;letter-spacing:.25px}
   .identity {gap:6px}
   .institute img {width:37px}
 }
