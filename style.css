@@ -398,6 +398,35 @@ html:has(.viewer[open]) {overflow:hidden;scroll-behavior:auto}
   .viewer.leaving::backdrop,.viewer.leaving :is(.toolbar,.legend) {animation:200ms ease-in both fade-out}
 }
 
+/* Research: separate the four areas and the two device topics within the first. */
+.research-page .story > section {
+  border-top:3px solid var(--charcoal);
+  padding-top:clamp(16px,2vw,24px);
+}
+.research-page .story > section + section {margin-top:clamp(40px,5vw,64px)}
+.research-page .story h2 {font-weight:550;text-wrap:balance;margin-bottom:.85rem}
+.research-page .story h3 {font-size:1.3rem;font-weight:550;text-wrap:balance;margin-bottom:.55rem}
+.research-page .story h3 ~ h3 {
+  border-top:2px solid var(--gold);
+  margin-top:clamp(32px,4vw,48px);padding-top:1.25rem;
+}
+.research-page .story figcaption {font-size:.925rem;text-wrap:balance}
+.research-page .memory-intro {
+  display:grid;grid-template-columns:minmax(0,1fr) 39%;gap:var(--gutter);align-items:start;
+}
+.research-page .memory-intro p {margin:0}
+.research-page .memory-intro figure {float:none;width:100%;margin:5px auto 0;max-width:323px}
+@media (max-width:1023px) {
+  .research-page .memory-intro {grid-template-columns:1fr;gap:16px}
+}
+@media (max-width:767px) {
+  .research-page .story h2 {font-size:1.5rem}
+  .research-page .story h3 {font-size:1.2rem}
+}
+@media (min-width:768px) and (min-height:560px) {
+  .research-page .side {position:sticky;top:20px;align-self:start}
+}
+
 /* People: the leader and engineers stay visible above the three expandable lists. */
 .people-directory .story h1 {margin-bottom:14px}
 .roster-summary {line-height:1.5;padding-bottom:10px}
