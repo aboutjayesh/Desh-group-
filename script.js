@@ -341,12 +341,11 @@
     setupViewer(figures);
   }
 
+  // Limit the visible quarter-circle by the nearest line of text, including wrapped links.
   const footer = document.querySelector('footer');
-  const nameplate = document.querySelector('.nameplate');
   if (footer && window.ResizeObserver) {
-    function sizeStrips() {
+    function fitOrbit() {
       const box = footer.getBoundingClientRect();
-      // Limit the visible quarter-circle by the nearest line of text, including wrapped links.
       const range = document.createRange();
       let radius = Math.min(168, box.height - 10);
       for (const paragraph of footer.querySelectorAll('p')) {
@@ -358,13 +357,10 @@
           radius = Math.min(radius, Math.hypot(dx, dy) - 12);
         }
       }
-
-      // Match the logo band alone. The menu and open search panel have their own rows.
-      nameplate?.style.setProperty('--strip-height', box.height + 'px');
       footer.style.setProperty('--corner-radius', Math.max(0, Math.floor(radius)) + 'px');
     }
-    new ResizeObserver(sizeStrips).observe(footer);
-    document.fonts.ready.then(sizeStrips);
+    new ResizeObserver(fitOrbit).observe(footer);
+    document.fonts.ready.then(fitOrbit);
   }
 
   // Keep links from the former single-page version working.
