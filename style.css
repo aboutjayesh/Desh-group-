@@ -47,10 +47,11 @@ header ul {padding:0;list-style:none}
   display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:54px auto;
   min-height:125px;padding-top:23px;padding-bottom:16px;align-items:center;
 }
-/* The wordmark includes transparent margins. Align its visible edge with the page. */
+/* Align the gold artwork with the page and blend its black backing into the masthead. */
 .mast-logo {
   grid-row:1/3;justify-self:start;display:flex;align-items:center;
   width:min(100%,480px);height:86px;transform:translateX(-3.7%);
+  mix-blend-mode:lighten;
 }
 .mast-logo img {width:100%;height:auto}
 .mast-logo:focus-visible {outline-offset:4px}
