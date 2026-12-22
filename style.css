@@ -47,12 +47,11 @@ header ul {padding:0;list-style:none}
   filter:grayscale(1);opacity:.23;mask-image:linear-gradient(90deg,transparent 1%,#0005 24%,#000 55%,#0006 79%,transparent 99%);
 }
 .mast {
-  display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:54px auto;
-  min-height:125px;padding-top:23px;padding-bottom:16px;align-items:center;
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;
+  min-height:125px;padding-block:12px;align-items:center;align-content:center;
 }
 .mast-logo {
-  grid-row:1/3;justify-self:start;display:flex;align-items:center;
-  width:min(100% - 20px,440px);height:86px;transform:translateY(-3.5px);
+  grid-area:1/1/3/2;justify-self:start;width:min(100%,440px);
 }
 .mast-logo span {display:block;position:relative;width:100%}
 .mast-logo img {width:100%;height:auto;filter:brightness(0) invert(1)}
@@ -62,10 +61,16 @@ header ul {padding:0;list-style:none}
   background:url("assets/img/desh-logo.webp?v=curves") center / 100% 100% no-repeat;
   clip-path:inset(25.1% 70.4% 64.5% 16%);
 }
-.mast-logo:focus-visible {outline-offset:4px}
-.institute {justify-self:end;display:flex;align-items:center;gap:11px;font-weight:600;line-height:1.01;font-size:1rem}
-.institute img {width:55px;filter:brightness(0) invert(1)}
-.utilities {grid-row:2;justify-self:end;display:flex;gap:24px;align-self:end;color:var(--gold)}
+.mast-logo:focus-visible,.institute:focus-visible {outline-offset:4px}
+/* Keep the original two-colour emblem and align the affiliation with the quick links. */
+.institute {
+  grid-area:1/2/2/3;justify-self:end;display:flex;align-items:center;gap:.625em;
+  color:white;font-size:clamp(18px,1.1rem,22px);font-weight:600;line-height:1.1;
+}
+.institute img {width:3em;flex:none}
+.institute-short {display:none}
+.institute:hover span {text-decoration:underline;text-decoration-thickness:1px}
+.utilities {grid-area:2/2/3/3;justify-self:end;display:flex;gap:24px;color:var(--gold)}
 .utilities a,.find,.mobile-nav,#menu>li>a,.summary h2,.side strong {
   text-transform:uppercase;letter-spacing:1px;font-size:.875rem;font-weight:620;line-height:1.15;
 }
@@ -224,16 +229,15 @@ footer::after {
   .columns {gap:4%;grid-template-columns:26% 1fr}
   .story {font-size:1.125rem}
   .member.lead img {width:140px}
+  .mast {gap:12px 24px}
+  .institute {font-size:clamp(16px,2vw,1rem)}
   .utilities {gap:16px}
+  .utilities a,.find {font-size:clamp(12px,1.6vw,.875rem)}
 }
 @media (max-width:767px) {
-  .mast {min-height:0;grid-template-rows:auto auto;padding-block:16px 14px;row-gap:18px}
-  .mast-logo {
-    grid-area:1/1/2/-1;justify-self:center;transform:none;
-    width:min(100%,304px);height:48px;
-  }
-  .institute {font-size:.8125rem;gap:7px}
-  .institute img {width:42px}
+  .mast {min-height:0;gap:24px 20px;padding-block:16px}
+  .mast-logo {grid-row:1;width:min(100%,336px)}
+  .institute {font-size:clamp(14px,2.5vw,17px)}
   .utilities {grid-column:1/-1;justify-self:center;gap:20px}
   .utilities a,.find {font-size:.8125rem}
   .highlights {--image-h:252px}
@@ -256,9 +260,10 @@ footer::after {
 }
 @media (max-width:550px) {
   :root {--gutter:1.125rem}
-  .institute span {display:none}
-  .institute img {width:45px}
-  .mast-logo {height:clamp(44px,10vw,48px)}
+  .mast {column-gap:clamp(14px,4.5vw,24px)}
+  .institute {flex-direction:column;gap:5px;font-size:clamp(12px,3.5vw,15px)}
+  .institute-full {display:none}
+  .institute-short {display:block;white-space:nowrap}
   .utilities {justify-self:stretch;justify-content:space-between;gap:8px}
   .utilities a,.find {letter-spacing:.65px;font-size:.75rem}
   .caption {min-height:104px}
@@ -275,10 +280,6 @@ footer::after {
 }
 @media (max-width:420px) {
   .utilities a,.find {font-size:clamp(11px,3.45vw,.75rem);letter-spacing:.25px}
-}
-@media (max-width:360px) {
-  .institute img {width:37px}
-  .mast-logo {width:min(100%,256px);height:max(36px,2.2125rem)}
 }
 @media (prefers-reduced-motion:reduce) {
   *,*::before,*::after {animation:none!important;transition:none!important}
