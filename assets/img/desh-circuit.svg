@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="100%">
+  <title>DESH — from atoms to integrated systems</title>
+  <style>
+    .compact {display:none}
+    .ink {stroke:#514923;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;fill:none}
+    .pin {fill:#514923;stroke:none}
+    .trace {stroke:#827641;stroke-width:1.4;fill:none}
+    @media (max-width:890px) {
+      .routes {display:none}
+    }
+    @media (max-width:720px) {
+      .wide {display:none}
+      .compact {display:inline}
+      .symbol {transform:scale(.8)}
+    }
+    @media (max-width:390px) {
+      .symbol {transform:scale(.69)}
+    }
+  </style>
+  <defs>
+    <!-- Each symbol sits on its own short break in the trace. -->
+    <g id="gap" stroke="none">
+      <rect x="-31" y="-27" width="62" height="54" fill="#d5c97e"/>
+      <circle cx="-31" r="2.4" fill="#827641"/>
+      <circle cx="31" r="2.4" fill="#827641"/>
+    </g>
+    <g id="wave" class="symbol">
+      <use xlink:href="#gap"/>
+      <path d="M-21 0C-14-25-7-25 0 0S14 25 21 0"/>
+      <path d="M-21 0H21" stroke-width="1.3" stroke-dasharray="2 5"/>
+      <circle cx="0" cy="0" r="2.8" class="pin"/>
+    </g>
+    <g id="atom" class="symbol">
+      <use xlink:href="#gap"/>
+      <ellipse rx="23" ry="8.5"/>
+      <ellipse rx="23" ry="8.5" transform="rotate(60)"/>
+      <ellipse rx="23" ry="8.5" transform="rotate(-60)"/>
+      <circle r="3.4" class="pin"/>
+      <circle cx="11.5" cy="-19.9" r="2.6" class="pin"/>
+    </g>
+    <g id="fet" class="symbol">
+      <use xlink:href="#gap"/>
+      <path d="M-20 0H-8M-8-13V13M-2-15V-9M-2-3V3M-2 9V15M-2-12H13V-21M-2 12H13V21M-2 0H13V12"/>
+      <path d="M-1 0L7-4V4Z" class="pin"/>
+      <circle cx="13" cy="12" r="2.4" class="pin"/>
+      <circle cx="-20" r="2.2" class="pin"/>
+      <circle cx="13" cy="-21" r="2.2" class="pin"/>
+      <circle cx="13" cy="21" r="2.2" class="pin"/>
+    </g>
+    <g id="package" class="symbol">
+      <use xlink:href="#gap"/>
+      <path d="M-19-11L0-20 19-11 0-2Z M-19-11V-5L0 4 19-5V-11M0-2V4"/>
+      <path d="M-16 1L-24 5 0 17 24 5 16 1 M-24 5V10L0 22 24 10V5M0 17V22"/>
+      <g class="pin">
+        <circle cx="-15" cy="-.4" r="2.3"/><circle cx="-7.5" cy="3.2" r="2.3"/>
+        <circle cy="6.8" r="2.3"/><circle cx="7.5" cy="3.2" r="2.3"/><circle cx="15" cy="-.4" r="2.3"/>
+      </g>
+    </g>
+    <g id="hbar" class="symbol">
+      <use xlink:href="#gap"/>
+      <path class="pin" d="M-11-18L1-20 -5 2C0-5 5-9 10-9 16-9 15-3 13 3L9 14C8 18 11 17 15 11L17 12C12 22 1 23 4 14L9 0C11-6 8-8 3-4-2 0-6 6-8 14L-9.5 19H-15L-5-15Q-4-17-11-16Z"/>
+      <path d="M-15-8L7-12" stroke-width="2.7"/>
+    </g>
+    <g id="wafer" class="symbol">
+      <use xlink:href="#gap"/>
+      <g transform="rotate(-18)">
+        <path d="M-10 18A20.59 20.59 0 1 1 10 18Z"/>
+        <path d="M-13-15.6V15.6M-4.33-20V18M4.33-20V18M13-15.6V15.6M-15.6-13H15.6M-20-4.33H20M-20 4.33H20M-15.6 13H15.6" stroke-width="1.3"/>
+        <rect x="-4.33" y="-4.33" width="8.66" height="8.66" class="pin"/>
+      </g>
+    </g>
+    <g id="ic" class="symbol">
+      <use xlink:href="#gap"/>
+      <rect x="-15" y="-15" width="30" height="30" rx="3"/>
+      <rect x="-8" y="-8" width="16" height="16" rx="1"/>
+      <path id="pins" d="M-9-15V-21M-3-15V-21M3-15V-21M9-15V-21"/>
+      <use xlink:href="#pins" transform="rotate(90)"/>
+      <use xlink:href="#pins" transform="rotate(180)"/>
+      <use xlink:href="#pins" transform="rotate(270)"/>
+      <circle cx="-4" cy="-4" r="1.65" class="pin"/>
+    </g>
+    <g id="routing" class="trace">
+      <path d="M-31-6H-5L2-13H16M-16 13H-2L5 6H31"/>
+      <g fill="#827641" stroke="none">
+        <circle cx="-31" cy="-6" r="2.1"/><circle cx="16" cy="-13" r="2.1"/>
+        <circle cx="-16" cy="13" r="2.1"/><circle cx="31" cy="6" r="2.1"/>
+      </g>
+    </g>
+  </defs>
+  <line class="trace" x2="100%" y1="50%" y2="50%"/>
+  <g class="routes">
+    <use xlink:href="#routing" x="12.5%" y="50%"/>
+    <use xlink:href="#routing" x="42.5%" y="50%"/>
+    <use xlink:href="#routing" x="57.5%" y="50%"/>
+    <use xlink:href="#routing" x="87.5%" y="50%"/>
+  </g>
+  <g class="wide ink">
+    <use xlink:href="#wave" x="5%" y="50%"/>
+    <use xlink:href="#atom" x="20%" y="50%"/>
+    <use xlink:href="#fet" x="35%" y="50%"/>
+    <use xlink:href="#package" x="50%" y="50%"/>
+    <use xlink:href="#hbar" x="65%" y="50%"/>
+    <use xlink:href="#wafer" x="80%" y="50%"/>
+    <use xlink:href="#ic" x="95%" y="50%"/>
+  </g>
+  <g class="compact ink">
+    <use xlink:href="#atom" x="10%" y="50%"/>
+    <use xlink:href="#fet" x="30%" y="50%"/>
+    <use xlink:href="#package" x="50%" y="50%"/>
+    <use xlink:href="#hbar" x="70%" y="50%"/>
+    <use xlink:href="#wafer" x="90%" y="50%"/>
+  </g>
+</svg>
