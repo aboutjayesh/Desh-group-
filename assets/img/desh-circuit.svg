@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 504 126" overflow="hidden">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-120 -120 240 240" overflow="hidden">
   <title>DESH — from atoms to integrated systems</title>
   <defs>
     <g id="wave">
@@ -50,10 +50,24 @@
       <circle cx="-4" cy="-4" r="1.65" fill="#514923" stroke="none"/>
     </g>
   </defs>
-  <!-- Still illustration for pages viewed without scripting or motion-path support. -->
-  <g stroke="#514923" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <use xlink:href="#atom" transform="translate(74 100) rotate(-33) scale(.96)"/>
-    <use xlink:href="#package" transform="translate(252 30) scale(.96)"/>
-    <use xlink:href="#hbar" transform="translate(430 100) rotate(33) scale(.96)"/>
+  <style>
+    #single {display:none}
+    @media (max-width:76px) {
+      #ring {display:none}
+      #single {display:inline}
+    }
+  </style>
+  <g stroke="#514923" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <g id="ring">
+      <use xlink:href="#package" y="-88"/>
+      <use xlink:href="#wave" y="-88" transform="rotate(51.429)"/>
+      <use xlink:href="#atom" y="-88" transform="rotate(102.857)"/>
+      <use xlink:href="#fet" y="-88" transform="rotate(154.286)"/>
+      <use xlink:href="#hbar" y="-88" transform="rotate(205.714)"/>
+      <use xlink:href="#wafer" y="-88" transform="rotate(257.143)"/>
+      <use xlink:href="#ic" y="-88" transform="rotate(308.571)"/>
+    </g>
+    <!-- In very tight corners a single wafer stays legible. -->
+    <use id="single" xlink:href="#wafer" transform="scale(4.6)" stroke-width="1.6"/>
   </g>
 </svg>

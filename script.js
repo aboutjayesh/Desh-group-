@@ -341,62 +341,32 @@
     setupViewer(figures);
   }
 
-  // All seven symbols share a curve. Only recalculate it when the footer changes size.
-  function setupFooterFlow(grid) {
-    if (!window.ResizeObserver || !CSS.supports('offset-path', 'path("M0 0 L1 1")')) return;
-    const footer = grid.parentElement;
-    const layer = document.createElement('div');
-    layer.className = 'footer-flow';
-    layer.setAttribute('aria-hidden', 'true');
-    const svg = tag => document.createElementNS('http://www.w3.org/2000/svg', tag);
-    const symbols = ['wafer','ic','wave','atom','fet','package','hbar'];
-    symbols.forEach((name,i) => {
-      const icon = svg('svg');
-      icon.setAttribute('viewBox','-28 -28 56 56');
-      icon.style.setProperty('--station', i + .5);
-      const use = svg('use');
-      use.setAttribute('href','assets/img/desh-circuit.svg?v=flow-1#' + name);
-      icon.append(use);
-      layer.append(icon);
-    });
-
-    function layout() {
-      const {width:w,height:h,left} = footer.getBoundingClientRect();
-      const scale = parseFloat(getComputedStyle(grid,'::after').width) / 504;
-      const stacked = matchMedia('(max-width:767px)').matches;
-      const textEnd = grid.lastElementChild.getBoundingClientRect().right - left;
-      const side = w - Math.max(30 * scale, Math.min(w * .042,(w - textEnd) * .4));
-      const turn = Math.min(110, Math.max(0,side - textEnd - 30 * scale));
-      const crest = stacked ? w * .39 : w / 2 + Math.min(210,w * .137);
-      const start = stacked ? w * .07 : crest - Math.min(242,w * .158);
-      const end = crest + Math.min(222,(side - crest) * .46);
-      const rise = scale * (stacked ? 92 : 102);
-      const top = h - rise;
-      const leftRun = crest - start, rightRun = end - crest;
-
-      // Rise under the contact columns, dip below the bottom edge, then curl up and out.
-      const route = svg('path');
-      const d = `M ${start - leftRun * .14} ${h + rise * .34}
-        C ${start + leftRun * .14} ${h - rise * .34} ${crest - leftRun * .28} ${top} ${crest} ${top}
-        C ${crest + rightRun * .44} ${top} ${end - rightRun * .26} ${h - rise * .6} ${end} ${h}
-        C ${end + rightRun * .36} ${h + rise * .83} ${side} ${h + rise} ${side} ${h - rise * .38}
-        L ${side} ${h * .54}
-        Q ${side} ${h * .07} ${side - turn} -36`;
-      route.setAttribute('d',d);
-      // Finish the loop above the clip to retain the earlier 190px pitch and 12s interval.
-      const tail = Math.max(0, symbols.length * 190 * scale - route.getTotalLength());
-      layer.style.setProperty('--route',`path("${d.replace(/\s+/g,' ')} v ${-tail}")`);
-      layer.style.setProperty('--size',56 * 1.2 * .8 * scale + 'px');
+  // Fit a single circle into the free corner without changing any text positions.
+  const footer = document.querySelector('footer');
+  if (footer && window.ResizeObserver) {
+    function fitOrbit() {
+      const box = footer.getBoundingClientRect();
+      const range = document.createRange();
+      const lines = [];
+      for (const paragraph of footer.querySelectorAll('p')) {
+        range.selectNodeContents(paragraph);
+        for (const rect of range.getClientRects()) {
+          if (rect.width) lines.push(rect);
+        }
+      }
+      // Keep the whole rotation clear of the text, including wrapped links.
+      let r = Math.min(78, Math.floor(box.height / 2) - 12);
+      while (r > 0) {
+        const x = box.right - 12 - r, y = box.bottom - 12 - r;
+        if (lines.every(line => Math.hypot(Math.max(0, x - line.right),
+          Math.max(0, y - line.bottom)) >= r + 10)) break;
+        r--;
+      }
+      footer.style.setProperty('--orbit-size', Math.max(0, 2 * r) + 'px');
     }
-    layout();
-    footer.append(layer);
-    grid.classList.add('has-flow');
-    const observer = new ResizeObserver(layout);
-    observer.observe(footer);
-    observer.observe(grid.lastElementChild);
+    new ResizeObserver(fitOrbit).observe(footer);
+    document.fonts.ready.then(fitOrbit);
   }
-  const footerGrid = document.querySelector('.footer-grid');
-  if (footerGrid) setupFooterFlow(footerGrid);
 
   // Keep links from the former single-page version working.
   const previous = {about:'about',people:'people',research:'research',publications:'publications',
