@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-120 -120 240 240" overflow="hidden">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-256 -256 512 512" overflow="hidden">
   <title>DESH — from atoms to integrated systems</title>
   <defs>
     <g id="wave">
@@ -51,23 +51,22 @@
     </g>
   </defs>
   <style>
-    #single {display:none}
-    @media (max-width:76px) {
-      #ring {display:none}
-      #single {display:inline}
+    /* Give each symbol more room when the corner is small. */
+    @media (max-width:192px) {
+      #repeat {display:none}
+      #symbols > g > use {transform:translateY(-204px) scale(1.6)}
     }
   </style>
   <g stroke="#514923" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
-    <g id="ring">
-      <use xlink:href="#package" y="-88"/>
-      <use xlink:href="#wave" y="-88" transform="rotate(51.429)"/>
-      <use xlink:href="#atom" y="-88" transform="rotate(102.857)"/>
-      <use xlink:href="#fet" y="-88" transform="rotate(154.286)"/>
-      <use xlink:href="#hbar" y="-88" transform="rotate(205.714)"/>
-      <use xlink:href="#wafer" y="-88" transform="rotate(257.143)"/>
-      <use xlink:href="#ic" y="-88" transform="rotate(308.571)"/>
+    <g id="symbols" transform="rotate(-45)">
+      <g><use xlink:href="#package" transform="translate(0 -222)"/></g>
+      <g transform="rotate(51.429)"><use xlink:href="#wave" transform="translate(0 -222)"/></g>
+      <g transform="rotate(102.857)"><use xlink:href="#atom" transform="translate(0 -222)"/></g>
+      <g transform="rotate(154.286)"><use xlink:href="#fet" transform="translate(0 -222)"/></g>
+      <g transform="rotate(205.714)"><use xlink:href="#hbar" transform="translate(0 -222)"/></g>
+      <g transform="rotate(257.143)"><use xlink:href="#wafer" transform="translate(0 -222)"/></g>
+      <g transform="rotate(308.571)"><use xlink:href="#ic" transform="translate(0 -222)"/></g>
     </g>
-    <!-- In very tight corners a single wafer stays legible. -->
-    <use id="single" xlink:href="#wafer" transform="scale(4.6)" stroke-width="1.6"/>
+    <use id="repeat" xlink:href="#symbols" transform="rotate(180)"/>
   </g>
 </svg>

@@ -341,28 +341,23 @@
     setupViewer(figures);
   }
 
-  // Fit a single circle into the free corner without changing any text positions.
+  // Limit the visible quarter-circle by the nearest line of text, including wrapped links.
   const footer = document.querySelector('footer');
   if (footer && window.ResizeObserver) {
     function fitOrbit() {
       const box = footer.getBoundingClientRect();
       const range = document.createRange();
-      const lines = [];
+      let radius = Math.min(168, box.height - 10);
       for (const paragraph of footer.querySelectorAll('p')) {
         range.selectNodeContents(paragraph);
         for (const rect of range.getClientRects()) {
-          if (rect.width) lines.push(rect);
+          if (!rect.width) continue;
+          const dx = Math.max(0, box.right - rect.right);
+          const dy = Math.max(0, box.bottom - rect.bottom);
+          radius = Math.min(radius, Math.hypot(dx, dy) - 12);
         }
       }
-      // Keep the whole rotation clear of the text, including wrapped links.
-      let r = Math.min(78, Math.floor(box.height / 2) - 12);
-      while (r > 0) {
-        const x = box.right - 12 - r, y = box.bottom - 12 - r;
-        if (lines.every(line => Math.hypot(Math.max(0, x - line.right),
-          Math.max(0, y - line.bottom)) >= r + 10)) break;
-        r--;
-      }
-      footer.style.setProperty('--orbit-size', Math.max(0, 2 * r) + 'px');
+      footer.style.setProperty('--corner-radius', Math.max(0, Math.floor(radius)) + 'px');
     }
     new ResizeObserver(fitOrbit).observe(footer);
     document.fonts.ready.then(fitOrbit);

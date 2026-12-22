@@ -153,15 +153,17 @@ footer {position:relative;overflow:clip;background:var(--gold);color:black;paddi
 footer a:hover {text-decoration-thickness:2px}
 footer .footer-grid>p:last-child {justify-self:end;min-width:170px}
 
-/* The orbit is independent of the three original footer columns. */
+/* Center the whole wheel at the corner. The footer clips it to one quadrant. */
 footer::after {
-  content:"";position:absolute;right:12px;bottom:12px;pointer-events:none;
-  width:var(--orbit-size,0px);aspect-ratio:1;
-  background:url("assets/img/desh-circuit.svg?v=orbit-1") center / contain no-repeat;
+  --radius:var(--corner-radius,0px);
+  content:"";position:absolute;pointer-events:none;
+  right:calc(0px - var(--radius));bottom:calc(0px - var(--radius));
+  width:calc(2 * var(--radius));aspect-ratio:1;
+  background:url("assets/img/desh-circuit.svg?v=corner-1") center / contain no-repeat;
 }
 @keyframes footer-orbit {to {transform:rotate(1turn)}}
 @media (prefers-reduced-motion:no-preference) {
-  footer::after {animation:footer-orbit 56s linear infinite}
+  footer::after {animation:footer-orbit 84s linear infinite}
 }
 
 /* Interior pages */
