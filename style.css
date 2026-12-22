@@ -37,7 +37,10 @@ header :focus-visible,.highlights :focus-visible {outline:2px solid white;outlin
 .skip:focus {position:fixed;top:5px;left:5px;z-index:40;background:white;padding:12px}
 header a,.highlights a,.feature,.side a {text-decoration:none}
 header ul {padding:0;list-style:none}
-.nameplate {background:var(--charcoal);position:relative;isolation:isolate;color:#fff}
+.nameplate {
+  background:var(--charcoal);position:relative;isolation:isolate;color:#fff;
+  display:flex;align-items:center;min-height:var(--strip-height,calc(6rem + 42px));
+}
 .nameplate::before {
   content:"";position:absolute;inset:0;z-index:-1;
   background:url("assets/img/masthead.webp") center 51% / cover;
@@ -149,7 +152,8 @@ header ul {padding:0;list-style:none}
   .summary h2 {font-size:1rem;line-height:1.25}
 }
 .introduction {font-size:2rem;line-height:2.5rem;margin-top:30px}
-footer {position:relative;overflow:clip;background:var(--gold);color:black;padding:24px 0 18px}
+/* Keep even the shorter About footer tall enough for the matching logo strip. */
+footer {position:relative;overflow:clip;background:var(--gold);color:black;padding:24px 0 18px;min-height:132px}
 footer a:hover {text-decoration-thickness:2px}
 footer .footer-grid>p:last-child {justify-self:end;min-width:170px}
 
