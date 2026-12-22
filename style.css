@@ -149,20 +149,22 @@ header ul {padding:0;list-style:none}
   .summary h2 {font-size:1rem;line-height:1.25}
 }
 .introduction {font-size:2rem;line-height:2.5rem;margin-top:30px}
-footer {background:var(--gold);color:black;padding-top:32px}
-/* Place the visible arc beneath the two contact columns, flush with the footer edge. */
+footer {background:var(--gold);color:black;padding-top:24px}
+/* The wider SVG adds 24 units of room for the larger icons at each edge. */
 .footer-grid::after {
   content:"";display:block;place-self:end center;
-  width:min(456px,100%);aspect-ratio:456/110;
-  background:url("assets/img/desh-circuit.svg?v=orbit-1") center bottom / contain no-repeat;
+  width:min(504px,100% * 504 / 456,100% + 2 * var(--gutter));aspect-ratio:504/126;
+  background:url("assets/img/desh-circuit.svg?v=orbit-2") center bottom / contain no-repeat;
 }
 @media (min-width:768px) {
-  .footer-grid {row-gap:8px}
+  .footer-grid {row-gap:0}
   .footer-grid>p:first-child {grid-area:1/1/3/2;padding-bottom:24px}
-  .footer-grid::after {grid-area:2/2/3/-1;width:min(456px,100% - 32px);margin-right:32px}
+  .footer-grid>p:not(:first-child) {justify-self:center}
+  .footer-grid::after {
+    grid-area:2/2/3/-1;width:min(504px,(100% - 32px) * 504 / 456);margin-right:32px;
+  }
 }
 footer a:hover {text-decoration-thickness:2px}
-footer .footer-grid>p:last-child {justify-self:end;min-width:170px}
 
 /* Interior pages */
 .inner-page {padding-block:26px 64px}
@@ -243,8 +245,8 @@ footer .footer-grid>p:last-child {justify-self:end;min-width:170px}
   .side {order:2}
   .story .aside-figure {float:none;width:auto;max-width:323px;margin:18px auto}
   .member img,.member.lead img {width:105px}
-  .footer-grid {grid-template-columns:1fr;gap:18px}
-  footer .footer-grid>p:last-child {justify-self:start}
+  .footer-grid {grid-template-columns:1fr;gap:16px}
+  .footer-grid::after {margin-top:-8px}
   .story .gallery {grid-template-columns:1fr}
   .story .gallery figure img {max-width:100%}
 }

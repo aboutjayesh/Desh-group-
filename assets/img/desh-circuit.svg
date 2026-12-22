@@ -1,28 +1,24 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 456 110" overflow="hidden">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 504 126" overflow="hidden">
   <title>DESH — from atoms to integrated systems</title>
   <style>
     .ink {stroke:#514923;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;fill:none}
     .pin {fill:#514923;stroke:none}
-    /* One quarter turn brings the next identical sequence into view. */
-    @keyframes orbit {to {transform:rotate(90deg)}}
+    /* Reset each symbol below the footer. The fixed transforms also serve reduced motion. */
+    @keyframes orbit {
+      from {transform:rotate(-135deg)}
+      to {transform:rotate(135deg)}
+    }
     @media (prefers-reduced-motion:no-preference) {
-      #wheel {transform-origin:228px 310px;animation:orbit 28s linear infinite}
+      .ink > g {transform-origin:0 0;animation:orbit 84s linear var(--phase) infinite}
     }
   </style>
   <defs>
-    <g id="gap" stroke="none">
-      <circle r="29.5" fill="#d5c97e"/>
-      <circle cx="-29.5" cy="1.24" r="2.4" fill="#827641"/>
-      <circle cx="29.5" cy="1.24" r="2.4" fill="#827641"/>
-    </g>
     <g id="wave">
-      <use xlink:href="#gap"/>
       <path d="M-21 0C-14-25-7-25 0 0S14 25 21 0"/>
       <path d="M-21 0H21" stroke-width="1.3" stroke-dasharray="2 5"/>
       <circle cx="0" cy="0" r="2.8" class="pin"/>
     </g>
     <g id="atom">
-      <use xlink:href="#gap"/>
       <ellipse rx="23" ry="8.5"/>
       <ellipse rx="23" ry="8.5" transform="rotate(60)"/>
       <ellipse rx="23" ry="8.5" transform="rotate(-60)"/>
@@ -30,7 +26,6 @@
       <circle cx="11.5" cy="-19.9" r="2.6" class="pin"/>
     </g>
     <g id="fet">
-      <use xlink:href="#gap"/>
       <path d="M-20 0H-8M-8-13V13M-2-15V-9M-2-3V3M-2 9V15M-2-12H13V-21M-2 12H13V21M-2 0H13V12"/>
       <path d="M-1 0L7-4V4Z" class="pin"/>
       <circle cx="13" cy="12" r="2.4" class="pin"/>
@@ -39,7 +34,6 @@
       <circle cx="13" cy="21" r="2.2" class="pin"/>
     </g>
     <g id="package">
-      <use xlink:href="#gap"/>
       <path d="M-19-11L0-20 19-11 0-2Z M-19-11V-5L0 4 19-5V-11M0-2V4"/>
       <path d="M-16 1L-24 5 0 17 24 5 16 1 M-24 5V10L0 22 24 10V5M0 17V22"/>
       <g class="pin">
@@ -48,12 +42,10 @@
       </g>
     </g>
     <g id="hbar">
-      <use xlink:href="#gap"/>
       <path class="pin" d="M-11-18L1-20 -5 2C0-5 5-9 10-9 16-9 15-3 13 3L9 14C8 18 11 17 15 11L17 12C12 22 1 23 4 14L9 0C11-6 8-8 3-4-2 0-6 6-8 14L-9.5 19H-15L-5-15Q-4-17-11-16Z"/>
       <path d="M-15-8L7-12" stroke-width="2.7"/>
     </g>
     <g id="wafer">
-      <use xlink:href="#gap"/>
       <g transform="rotate(-18)">
         <path d="M-10 18A20.59 20.59 0 1 1 10 18Z"/>
         <path d="M-13-15.6V15.6M-4.33-20V18M4.33-20V18M13-15.6V15.6M-15.6-13H15.6M-20-4.33H20M-20 4.33H20M-15.6 13H15.6" stroke-width="1.3"/>
@@ -61,7 +53,6 @@
       </g>
     </g>
     <g id="ic">
-      <use xlink:href="#gap"/>
       <rect x="-15" y="-15" width="30" height="30" rx="3"/>
       <rect x="-8" y="-8" width="16" height="16" rx="1"/>
       <path id="pins" d="M-9-15V-21M-3-15V-21M3-15V-21M9-15V-21"/>
@@ -70,22 +61,29 @@
       <use xlink:href="#pins" transform="rotate(270)"/>
       <circle cx="-4" cy="-4" r="1.65" class="pin"/>
     </g>
-    <!-- Seven stations, spaced 90/7 degrees apart, on a 282-unit radius. -->
-    <g id="sector" class="ink">
-      <use xlink:href="#wave"    transform="rotate(-38.57143) translate(0 -282) scale(.8)"/>
-      <use xlink:href="#atom"    transform="rotate(-25.71429) translate(0 -282) scale(.8)"/>
-      <use xlink:href="#fet"     transform="rotate(-12.85714) translate(0 -282) scale(.8)"/>
-      <use xlink:href="#package" transform="translate(0 -282) scale(.8)"/>
-      <use xlink:href="#hbar"    transform="rotate(12.85714) translate(0 -282) scale(.8)"/>
-      <use xlink:href="#wafer"   transform="rotate(25.71429) translate(0 -282) scale(.8)"/>
-      <use xlink:href="#ic"      transform="rotate(38.57143) translate(0 -282) scale(.8)"/>
-    </g>
   </defs>
-  <circle cx="228" cy="310" r="282" fill="none" stroke="#827641" stroke-width="1.25"/>
-  <g id="wheel">
-    <g transform="translate(228 310)">
-      <use xlink:href="#sector"/>
-      <use xlink:href="#sector" transform="rotate(-90)"/>
+  <!-- The radius stays at 282. A 12s interval keeps the original speed with triple the arc spacing. -->
+  <g class="ink" transform="translate(252 316)">
+    <g transform="rotate(-115.714286)" style="--phase:-6s">
+      <use xlink:href="#wave" transform="translate(0 -282) scale(1.2)"/>
+    </g>
+    <g transform="rotate(-77.142857)" style="--phase:-18s">
+      <use xlink:href="#atom" transform="translate(0 -282) scale(1.2)"/>
+    </g>
+    <g transform="rotate(-38.571429)" style="--phase:-30s">
+      <use xlink:href="#fet" transform="translate(0 -282) scale(1.2)"/>
+    </g>
+    <g transform="rotate(0)" style="--phase:-42s">
+      <use xlink:href="#package" transform="translate(0 -282) scale(1.2)"/>
+    </g>
+    <g transform="rotate(38.571429)" style="--phase:-54s">
+      <use xlink:href="#hbar" transform="translate(0 -282) scale(1.2)"/>
+    </g>
+    <g transform="rotate(77.142857)" style="--phase:-66s">
+      <use xlink:href="#wafer" transform="translate(0 -282) scale(1.2)"/>
+    </g>
+    <g transform="rotate(115.714286)" style="--phase:-78s">
+      <use xlink:href="#ic" transform="translate(0 -282) scale(1.2)"/>
     </g>
   </g>
 </svg>
