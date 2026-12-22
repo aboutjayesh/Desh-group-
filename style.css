@@ -149,12 +149,24 @@ header ul {padding:0;list-style:none}
   .summary h2 {font-size:1rem;line-height:1.25}
 }
 .introduction {font-size:2rem;line-height:2.5rem;margin-top:30px}
-footer {background:var(--gold);color:black;padding-top:24px}
-/* The wider SVG adds 24 units of room for the larger icons at each edge. */
+footer {position:relative;background:var(--gold);color:black;padding-top:24px}
+/* The lower curve keeps its own space below the links, even when text wraps. */
 .footer-grid::after {
   content:"";display:block;place-self:end center;
   width:min(504px,100% * 504 / 456,100% + 2 * var(--gutter));aspect-ratio:504/126;
-  background:url("assets/img/desh-circuit.svg?v=orbit-2") center bottom / contain no-repeat;
+  background:url("assets/img/desh-circuit.svg?v=flow-1") center bottom / contain no-repeat;
+}
+.footer-grid.has-flow::after {background:none}
+.footer-flow {position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.footer-flow svg {
+  position:absolute;left:0;top:0;width:var(--size);height:var(--size);
+  fill:none;stroke:#514923;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;
+  offset-path:var(--route);offset-rotate:auto;offset-anchor:center;
+  offset-distance:calc(100% * var(--station) / 7);
+}
+@keyframes footer-travel {from {offset-distance:0%} to {offset-distance:100%}}
+@media (prefers-reduced-motion:no-preference) {
+  .footer-flow svg {animation:footer-travel 84s linear calc(-12s * var(--station)) infinite}
 }
 @media (min-width:768px) {
   .footer-grid {row-gap:0}
@@ -163,6 +175,10 @@ footer {background:var(--gold);color:black;padding-top:24px}
   .footer-grid::after {
     grid-area:2/2/3/-1;width:min(504px,(100% - 32px) * 504 / 456);margin-right:32px;
   }
+}
+/* Leave a clear lane for the symbols turning up the right edge. */
+@media (min-width:768px) and (max-width:1023px) {
+  .footer-grid>p:last-child {margin-right:44px}
 }
 footer a:hover {text-decoration-thickness:2px}
 
@@ -246,6 +262,7 @@ footer a:hover {text-decoration-thickness:2px}
   .story .aside-figure {float:none;width:auto;max-width:323px;margin:18px auto}
   .member img,.member.lead img {width:105px}
   .footer-grid {grid-template-columns:1fr;gap:16px}
+  .footer-grid>p {margin-right:min(56px,11vw);overflow-wrap:anywhere}
   .footer-grid::after {margin-top:-8px}
   .story .gallery {grid-template-columns:1fr}
   .story .gallery figure img {max-width:100%}
