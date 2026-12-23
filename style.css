@@ -59,15 +59,14 @@ header ul {padding:0;list-style:none}
   clip-path:inset(25.1% 70.4% 64.5% 16%);
 }
 .mast-logo:focus-visible,.institute:focus-visible {outline-offset:4px}
-/* Keep the original two-colour emblem and align the affiliation with the quick links. */
+/* Align the institute name with the quick links below it. */
 .institute {
-  grid-area:1/2/2/3;justify-self:end;display:flex;align-items:center;gap:.625em;
+  grid-area:1/2/2/3;place-self:end;text-align:right;
   color:white;font-size:clamp(18px,1.1rem,22px);font-weight:600;line-height:1.1;
 }
-.institute img {width:3em;flex:none}
 .institute-short {display:none}
 .institute:hover span {text-decoration:underline;text-decoration-thickness:1px}
-.utilities {grid-area:2/2/3/3;justify-self:end;display:flex;gap:24px;color:var(--gold)}
+.utilities {grid-area:2/2/3/3;place-self:start end;display:flex;gap:24px;color:var(--gold)}
 .utilities a,.find,.mobile-nav,#menu>li>a,.summary h2,.side strong {
   text-transform:uppercase;letter-spacing:1px;font-size:.875rem;font-weight:620;line-height:1.15;
 }
@@ -233,7 +232,7 @@ footer::after {
 @media (max-width:767px) {
   .mast {min-height:0;gap:24px 20px;padding-block:16px}
   .mast-logo {grid-row:1;width:min(100%,336px)}
-  .institute {font-size:clamp(14px,2.5vw,17px)}
+  .institute {align-self:center;max-width:10.5em;text-wrap:balance;font-size:clamp(14px,2.5vw,17px)}
   .utilities {grid-column:1/-1;justify-self:center;gap:20px}
   .utilities a,.find {font-size:.8125rem}
   .highlights {--image-h:252px}
@@ -257,7 +256,7 @@ footer::after {
 @media (max-width:550px) {
   :root {--gutter:1.125rem}
   .mast {column-gap:clamp(14px,4.5vw,24px)}
-  .institute {flex-direction:column;gap:5px;font-size:clamp(12px,3.5vw,15px)}
+  .institute {font-size:clamp(12px,3.5vw,15px)}
   .institute-full {display:none}
   .institute-short {display:block;white-space:nowrap}
   .utilities {justify-self:stretch;justify-content:space-between;gap:8px}
