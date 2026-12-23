@@ -89,7 +89,7 @@
     }
   }
 
-  // Keep People and About disclosures in sync with direct links and search results.
+  // Keep People and Join us disclosures in sync with direct links and search results.
   const groups = document.querySelectorAll('.story .expandable');
   if (groups.length) {
     const sidebar = document.querySelectorAll('.side a');
@@ -147,13 +147,14 @@
   const tidy = s => s.replace(/\s+/g, ' ').trim();
   const norm = s => s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   async function loadPages() {
-    const pages = Array.from(menu.querySelectorAll(':scope > li > a'));
+    const home = document.querySelector('.mast-logo');
+    const pages = [home, ...menu.querySelectorAll(':scope > li > a')];
     const list = await Promise.allSettled(pages.map(async link => {
       const response = await fetch(link.href);
       if (!response.ok) throw Error('Page unavailable');
       const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
-      const title = doc.querySelector('h1').textContent;
-      return Array.from(doc.querySelectorAll('.story section'), section => {
+      const title = link === home ? 'Home' : doc.querySelector('h1').textContent;
+      return Array.from(doc.querySelectorAll('.introduction, .story section'), section => {
         const heading = section.querySelector('h2').textContent;
         const text = tidy(Array.from(section.querySelectorAll('h3,p,li,figcaption,tr'), el =>
           el.tagName === 'TR' ? [...el.cells].map(c => c.textContent).join(' ') : el.textContent
@@ -369,16 +370,16 @@
   }
 
   // Keep links from the former single-page version working.
-  const previous = {about:'about',people:'people',research:'research',publications:'publications',
-    teaching:'teaching',news:'news',join:'join',contact:'about#contact'};
   const highlights = document.querySelector('.highlights');
   if (!highlights) return;
-  const oldKey = location.hash.slice(1);
-  if (Object.hasOwn(previous,oldKey)) {
-    const [page,fragment] = previous[oldKey].split('#');
-    location.replace(page+'.html'+(fragment ? '#'+fragment : ''));
-    return;
+  const previous = {about:'#group',people:'people.html',research:'research.html',publications:'publications.html',
+    teaching:'teaching.html',news:'news.html',join:'join.html',contact:'join.html#enquiries'};
+  function followLegacyLink() {
+    const oldKey = location.hash.slice(1);
+    if (Object.hasOwn(previous,oldKey)) location.replace(previous[oldKey]);
   }
+  followLegacyLink();
+  window.addEventListener('hashchange', followLegacyLink);
   const slides = [...highlights.querySelectorAll('.slide')];
   const announcer = document.querySelector('#slide-status');
   let active = 0;

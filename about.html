@@ -3,97 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About us</title>
-  <meta name="description" content="Learn about our research on semiconductor devices and integrated circuits and find contact details for Prof. Veeresh Deshpande.">
-  <meta name="theme-color" content="#262427">
-  <link rel="preload" href="assets/fonts/Jost.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="style.css?v=desh-footer-3">
-  <script defer src="script.js?v=desh-sections-3"></script>
+  <meta name="robots" content="noindex">
+  <title>DESH Group, IIT Bombay</title>
+  <script>
+    // Preserve bookmarks to the former About page and its individual sections.
+    const destinations = {
+      '#contact': 'join.html#enquiries',
+      '#other': 'join.html#other',
+      '#privacy': 'join.html#privacy',
+      '#credits': 'join.html#credits'
+    };
+    location.replace(destinations[location.hash] || './#group');
+  </script>
 </head>
 <body>
-<a href="#main" class="skip">Skip to content</a>
-<header>
-  <div class="nameplate">
-    <div class="container mast">
-      <a class="mast-logo" href="./">
-        <span><img src="assets/img/desh-logo.webp?v=curves" width="1127" height="231" alt="DESH — Devices and System Heterointegration Group home"></span>
-      </a>
-      <a class="institute" href="https://www.iitb.ac.in/" title="Indian Institute of Technology Bombay">
-        <span class="institute-full">Indian Institute of Technology Bombay</span>
-        <span class="institute-short">IIT Bombay</span>
-      </a>
-      <nav class="utilities" aria-label="Quick links">
-        <button type="button" class="find" aria-expanded="false" aria-controls="search-panel">Site search</button>
-        <a href="about.html#contact">Contact us</a><a href="https://www.ee.iitb.ac.in/">EE Department</a>
-      </nav>
-    </div>
-  </div>
-  <div id="search-panel" hidden>
-    <div class="container">
-      <form role="search"><label for="q" class="visually-hidden">Site search</label><input id="q" name="q" type="search" autocomplete="off" placeholder="Search research, people and publications"><button type="submit">Search</button><button type="button" class="dismiss" aria-label="Close search">×</button></form>
-      <p role="status" id="matches"></p><ul id="results"></ul>
-    </div>
-  </div>
-  <nav class="navigation" aria-label="Main navigation">
-    <div class="container">
-      <button class="mobile-nav" type="button" aria-expanded="false" aria-controls="menu"><span></span>Menu</button>
-      <ul id="menu">
-        <li><a href="about.html" aria-current="page">About us</a><button type="button" class="disclose" aria-expanded="false" aria-label="About us sections" aria-controls="menu-about"></button><ul id="menu-about" class="submenu"><li><a href="about.html">The group</a></li><li><a href="about.html#contact">Contact us</a></li></ul></li>
-        <li><a href="people.html">People</a><button type="button" class="disclose" aria-expanded="false" aria-label="People sections" aria-controls="menu-people"></button><ul id="menu-people" class="submenu"><li><a href="people.html#faculty">Group leader</a></li><li><a href="people.html#researchers">Postdocs / research scientists</a></li><li><a href="people.html#doctoral">PhD students</a></li><li><a href="people.html#project-students">Project students</a></li><li><a href="people.html#alumni">Alumni</a></li></ul></li>
-        <li><a href="research.html">Research</a><button type="button" class="disclose" aria-expanded="false" aria-label="Research sections" aria-controls="menu-research"></button><ul id="menu-research" class="submenu"><li><a href="research.html#devices">Memory and logic devices</a></li><li><a href="research.html#circuits">Integrated circuits</a></li><li><a href="research.html#integration">Chiplet integration</a></li><li><a href="research.html#quantum">Quantum hardware</a></li></ul></li>
-        <li><a href="publications.html">Publications</a></li>
-        <li><a href="teaching.html">Teaching</a></li>
-        <li><a href="news.html">News & events</a></li>
-        <li><a href="gallery.html">Group photos</a></li>
-        <li><a href="join.html">Join us</a></li>
-      </ul>
-    </div>
-  </nav>
-</header>
-<main id="main" class="container inner-page">
-  <nav class="crumbs" aria-label="Breadcrumb"><a href="./">Home</a> <span>/</span> About us</nav>
-  <div class="columns">
-    <nav class="side" aria-label="About us sections"><strong>About us</strong><ul><li><a href="#group">The group</a></li><li><a href="#contact">Contact us</a></li><li><a href="#other">Other</a></li></ul></nav>
-    <article class="story"><h1>About us</h1>
-
-<section id="group">
-  <h2>Our research group</h2>
-  <p><a href="people.html#faculty">Prof. Veeresh Deshpande</a> leads our group in the Department of Electrical Engineering at IIT Bombay. We study how the behaviour of individual transistors and memory devices affects the circuits and systems built with them.</p>
-  <p>One approach places memory devices in the metal layers above a silicon circuit. Another connects separately fabricated chips through an interposer. We work on the devices, circuit layouts and fabrication processes needed for both approaches.</p>
-  <p>Our <a href="research.html">research</a> includes in-memory computing, neuromorphic circuits, AI accelerators and superconducting interconnects for quantum hardware.</p>
-</section>
-<section id="contact">
-  <h2>Contact us</h2>
-  <p><strong>Prof. Veeresh Deshpande</strong><br>Room 15, Mezzanine Floor, EE Annex Building<br>Department of Electrical Engineering<br>Indian Institute of Technology Bombay<br>Powai, Mumbai 400076, India</p>
-  <p>Email <a href="mailto:veeresh@iitb.ac.in">veeresh@iitb.ac.in</a><br>Office <a href="tel:+912225767418">+91 22 2576 7418</a></p>
-  <p><a href="https://www.ee.iitb.ac.in/people/faculty/veeresh-deshpande/">Faculty profile</a> · <a href="join.html">Graduate research opportunities</a></p>
-</section>
-<div id="other">
-  <section id="privacy" class="expandable">
-    <details name="other">
-      <summary><h2>Privacy and reuse</h2></summary>
-      <p>Site search runs in your browser. Your search terms stay on your device. We use no analytics tools or tracking cookies. When you visit the version hosted on <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages</a>, GitHub records your IP address for security.</p>
-      <p>To update or remove your profile, personal links or photograph, email <a href="mailto:veeresh@iitb.ac.in">veeresh@iitb.ac.in</a> with a link to the page and the change you would like.</p>
-      <p>To reuse a photograph or research figure, check the <a href="#credits">image credits</a> for licence terms. If no licence is listed, <a href="#contact">contact the group</a> about permission.</p>
-    </details>
-  </section>
-  <section id="credits" class="expandable">
-    <details name="other">
-      <summary><h2>Image credits</h2></summary>
-      <p>Device images, research figures and group photographs come from the <a href="https://homepages.iitb.ac.in/~veeresh/">group’s research website</a>. Portraits come from the same site or directly from group members. The group’s <a href="https://homepages.iitb.ac.in/~veeresh/devices.html">device research</a> and <a href="https://homepages.iitb.ac.in/~veeresh/heterointegration.html">integration research</a> pages include collaborator credits.</p>
-      <p>The two illustrative wafer photographs are by Robert Bulmahn (.RGB.), via Wikimedia Commons. The <a href="https://commons.wikimedia.org/wiki/File:IMaGe_31000R_%E2%80%93_Silicon_Wafer_20120926.jpg">homepage photograph</a> and <a href="https://commons.wikimedia.org/wiki/File:5C2A5961R_%E2%80%93_Silicon_Wafer_20200519.jpg">masthead photograph</a> are used under <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>. Both have been resized, compressed and cropped for display. The masthead also uses a monochrome treatment.</p>
-    </details>
-  </section>
-</div>
-    </article>
-  </div>
-</main>
-<footer>
-  <div class="container footer-grid">
-    <p><strong>Department of Electrical Engineering</strong><br>Indian Institute of Technology Bombay<br>Powai, Mumbai 400076, India</p>
-    <p><strong>Prof. Veeresh Deshpande</strong><br><a href="mailto:veeresh@iitb.ac.in">veeresh@iitb.ac.in</a><br><a href="tel:+912225767418">+91 22 2576 7418</a></p>
-    <p><a href="https://homepages.iitb.ac.in/~veeresh/">Group website</a><br><a href="https://scholar.google.com/citations?hl=en&amp;user=HZabJYoAAAAJ">Google Scholar</a><br><a href="about.html#privacy">Privacy</a> · <a href="about.html#credits">Image credits</a></p>
-  </div>
-</footer>
+  <p>Read about <a href="./#group">our research group</a> on the homepage.</p>
+  <p><a href="join.html#enquiries">Research enquiries</a> · <a href="join.html#privacy">Privacy and reuse</a> · <a href="join.html#credits">Image credits</a></p>
 </body>
 </html>

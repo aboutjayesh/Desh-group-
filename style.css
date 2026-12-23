@@ -99,6 +99,7 @@ header ul {padding:0;list-style:none}
 .disclose[aria-expanded=true]::before,.mobile-nav[aria-expanded=true] span {transform:rotate(225deg)}
 #menu>li:is(:hover,:focus-within,.expanded),#menu>li:has([aria-current]) {background:var(--gray)}
 .submenu {position:absolute;left:0;top:100%;background:#454649;border-top:7px solid var(--ochre);min-width:240px;display:none}
+#menu-join {left:auto;right:0}
 .expanded>.submenu {display:block;animation:drop .16s ease-out}
 .submenu a {padding:10px 13px;line-height:1.3;display:block}
 .submenu li+li {border-top:1px solid #707070}
@@ -167,10 +168,12 @@ header ul {padding:0;list-style:none}
   .summary h2 {font-size:1rem;line-height:1.25}
 }
 .introduction {font-size:2rem;line-height:2.5rem;margin-top:30px}
+.introduction p {text-wrap:pretty}
+.introduction p+p {margin-top:1rem;font-size:1.375rem;line-height:1.5}
 footer {position:relative;container-type:inline-size;overflow:clip;background:var(--gold);color:black;padding:24px 0 18px;min-height:132px}
 footer a:hover {text-decoration-thickness:2px}
 footer .footer-grid>p:last-child {justify-self:end;min-width:170px}
-/* Match the shorter About address to the other footers as the three columns wrap. */
+/* Reserve space for the address as the three columns wrap. */
 .footer-grid {min-block-size:4lh}
 @container (width < 70em) { .footer-grid {min-block-size:5lh} }
 @container (width < 54em) { .footer-grid {min-block-size:7lh} }
@@ -206,8 +209,8 @@ footer::after {
 .story h3 {font-size:1.45rem;line-height:1.35;color:#70672e;margin-bottom:8px}
 .story :is(p,ul,figure,ol,table) {margin:0 0 18px}
 .story section+section {border-top:1px solid var(--panel);margin-top:30px;padding-top:24px}
-.story a,.crumbs a {color:var(--link);text-decoration-color:#9fc8e7;text-decoration-thickness:2px}
-.story a:hover,.crumbs a:hover {color:#165e96;text-decoration-color:#1c75bb}
+.story a,.crumbs a,.introduction a {color:var(--link);text-decoration-color:#9fc8e7;text-decoration-thickness:2px}
+.story a:hover,.crumbs a:hover,.introduction a:hover {color:#165e96;text-decoration-color:#1c75bb}
 .story figure {margin-block:24px}
 .story figure img {max-height:530px;margin-inline:auto}
 .story figcaption {text-align:center;color:#525356;font-size:1rem;line-height:1.375;margin-top:10px}
@@ -265,11 +268,12 @@ footer::after {
   .features {grid-template-columns:1fr;gap:24px;max-width:384px;margin:auto}
   .home-content {padding-block:28px 42px}
   .introduction {font-size:1.5rem;line-height:1.35}
+  .introduction p+p {font-size:1.125rem}
   .columns {display:flex;flex-direction:column;gap:24px}
   .side {order:2}
   .story .aside-figure {float:none;width:auto;max-width:323px;margin:18px auto}
   .member img,.member.lead img {width:105px}
-  /* Share spare space between the stacked blocks instead of leaving a gap under the address. */
+  /* Share spare space between the stacked blocks. */
   .footer-grid {
     grid-template-columns:1fr;gap:18px;align-content:space-evenly;
     min-block-size:calc(10lh + 36px);
@@ -286,7 +290,6 @@ footer::after {
   .institute {font-size:clamp(12px,3.5vw,15px)}
   .institute-full {display:none}
   .institute-short {display:block;white-space:nowrap}
-  .utilities {justify-self:stretch;justify-content:space-between;gap:8px}
   .utilities a,.find {letter-spacing:.65px;font-size:.75rem}
   .caption {min-height:104px}
   #search-panel form {gap:6px}
@@ -464,7 +467,7 @@ html:has(.viewer[open]) {overflow:hidden;scroll-behavior:auto}
 @media (min-width:768px) and (min-height:440px) {
   .people-directory .side {position:sticky;top:20px;align-self:start}
 }
-/* Shared disclosure rows for the People and About pages. */
+/* Shared disclosure rows for People and Join us. */
 .story section.expandable {border-top:1px solid var(--panel);padding-top:0;margin-top:18px}
 .story .expandable + .expandable {margin-top:0}
 .expandable:last-child {border-bottom:1px solid var(--panel)}
