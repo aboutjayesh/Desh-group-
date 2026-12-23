@@ -49,6 +49,8 @@ header ul {padding:0;list-style:none}
 }
 .mast-logo {
   grid-area:1/1/3/2;justify-self:start;width:min(100%,440px);
+  /* Keep the original grid space so the header and navigation stay put. */
+  transform:scale(.7);transform-origin:left center;
 }
 .mast-logo span {display:block;position:relative;width:100%}
 .mast-logo img {width:100%;height:auto;filter:brightness(0) invert(1)}
@@ -59,7 +61,7 @@ header ul {padding:0;list-style:none}
   clip-path:inset(25.1% 70.4% 64.5% 16%);
 }
 .mast-logo:focus-visible,.institute:focus-visible {outline-offset:4px}
-/* Align the institute name with the quick links below it. */
+.institute,.utilities {position:relative;top:.5cm}
 .institute {
   grid-area:1/2/2/3;place-self:end;text-align:right;
   color:white;font-size:clamp(18px,1.1rem,22px);font-weight:600;line-height:1.1;
@@ -232,6 +234,8 @@ footer::after {
 @media (max-width:767px) {
   .mast {min-height:0;gap:24px 20px;padding-block:16px}
   .mast-logo {grid-row:1;width:min(100%,336px)}
+  /* Leave 8px below the separate row of links. */
+  .institute,.utilities {top:8px}
   .institute {align-self:center;max-width:10.5em;text-wrap:balance;font-size:clamp(14px,2.5vw,17px)}
   .utilities {grid-column:1/-1;justify-self:center;gap:20px}
   .utilities a,.find {font-size:.8125rem}
