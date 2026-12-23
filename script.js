@@ -99,7 +99,8 @@
       for (const group of groups) {
         group.querySelector('details').open = '#' + group.id === hash;
       }
-      const sideHash = document.getElementById(hash.slice(1))?.closest('#other') ? '#other' : hash;
+      const parent = document.getElementById(hash.slice(1))?.closest('#other, #photos');
+      const sideHash = parent ? '#' + parent.id : hash;
       for (const link of sidebar) {
         if (link.hash === sideHash) link.setAttribute('aria-current','location');
         else link.removeAttribute('aria-current');
@@ -154,8 +155,9 @@
       if (!response.ok) throw Error('Page unavailable');
       const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
       const title = link === home ? 'Home' : doc.querySelector('h1').textContent;
-      return Array.from(doc.querySelectorAll('.introduction, .story section'), section => {
-        const heading = section.querySelector('h2').textContent;
+      const entries = doc.querySelectorAll('.introduction, .story section:not(.photos), .photo-track figure');
+      return Array.from(entries, section => {
+        const heading = section.closest('section').querySelector('h2').textContent;
         const text = tidy(Array.from(section.querySelectorAll('h3,p,li,figcaption,tr'), el =>
           el.tagName === 'TR' ? [...el.cells].map(c => c.textContent).join(' ') : el.textContent
         ).join(' '));
@@ -233,7 +235,7 @@
       }
     }, {rootMargin:'0px 0px -12px'});
     document.querySelectorAll(
-      '.feature, .introduction, .member, .papers li, .story figure, .story section + section > h2, .story table'
+      '.feature, .introduction, .member, .papers li, .story figure:not(.photo-track figure), .story section + section > h2, .story table'
     ).forEach(el => reveals.observe(el));
   }
 
@@ -346,6 +348,102 @@
   if (figures.length && typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
     setupViewer(figures);
   }
+
+  // The Join us strip slides one photo at a time, including across the last/first boundary.
+  function setupPhotos(photos) {
+    const track = photos.querySelector('.photo-track');
+    const cards = [...track.querySelectorAll('figure')];
+    const controls = photos.querySelector('.photo-controls');
+    const play = controls.querySelector('.photo-play');
+    const count = controls.querySelector('.photo-count');
+    const status = photos.querySelector('.photo-status');
+    const single = matchMedia('(max-width:550px)');
+    const total = cards.length;
+    // Fall back to the static grid if there aren't enough photos to loop.
+    if (total < 4 || !('inert' in HTMLElement.prototype)) return;
+    let current = 0, timer, hovering = false, visible = true;
+    let paused = reduced.matches;
+    const position = slot => 'translateX(calc(' + slot + ' * (100% + var(--photo-gap))))';
+    const number = i => String(i).padStart(2,'0');
+
+    function schedule() {
+      clearTimeout(timer);
+      if (!paused && !hovering && visible && !document.hidden) {
+        timer = setTimeout(() => show(current + 1, 1), 5500);
+      }
+    }
+    function pause(value) {
+      paused = value;
+      play.classList.toggle('paused', paused);
+      play.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+      schedule();
+    }
+    function show(index, step = 0) {
+      current = (index + total) % total;
+      cards.forEach((card, i) => {
+        // Keep one card just outside the left edge, ready for a reverse swipe.
+        const slot = (i - current + total + 1) % total - 1;
+        card.getAnimations().forEach(animation => animation.cancel());
+        card.inert = slot < 0 || slot >= (single.matches ? 1 : 2);
+        card.style.transform = position(slot);
+        if (step) {
+          move(card, [{transform:position(slot + step)}, {transform:position(slot)}],
+            {duration:820, easing:'cubic-bezier(.65,0,.2,1)'});
+        }
+      });
+      count.textContent = number(current+1) + ' / ' + number(total);
+      controls.style.setProperty('--index', current);
+      schedule();
+    }
+    function manual(step) {
+      pause(true);
+      const focused = track.contains(document.activeElement);
+      show(current + step, step);
+      if (focused) cards[current].querySelector('a').focus({preventScroll:true});
+      status.textContent = count.textContent + '. ' + cards[current].querySelector('figcaption').textContent;
+    }
+    const linkedPhoto = () => cards.findIndex(card => '#' + card.id === location.hash);
+    function followPhoto() {
+      const index = linkedPhoto();
+      if (index >= 0) show(index);
+    }
+    photos.classList.add('ready');
+    controls.hidden = false;
+    controls.style.setProperty('--total', total);
+    show(Math.max(0, linkedPhoto()));
+    pause(paused);
+    window.addEventListener('hashchange', followPhoto);
+    // Selecting the same search result after the strip has moved won't fire hashchange.
+    results.addEventListener('click', e => {
+      if (e.target.closest('a')?.href === location.href) followPhoto();
+    });
+    single.addEventListener('change', () => show(current));
+    reduced.addEventListener('change', () => pause(true));
+    controls.querySelector('.photo-prev').addEventListener('click', () => manual(-1));
+    controls.querySelector('.photo-next').addEventListener('click', () => manual(1));
+    play.addEventListener('click', () => pause(!paused));
+    photos.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      manual(e.key === 'ArrowLeft' ? -1 : 1);
+    });
+    swipe(track, manual);
+    track.addEventListener('pointerenter', e => {
+      if (e.pointerType === 'mouse') { hovering = true; schedule(); }
+    });
+    track.addEventListener('pointerleave', () => { hovering = false; schedule(); });
+    track.addEventListener('focusin', () => pause(true));
+    track.addEventListener('click', () => pause(true));
+    document.addEventListener('visibilitychange', schedule);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting;
+        schedule();
+      }).observe(track);
+    }
+  }
+  const photos = document.querySelector('.photos');
+  if (photos) setupPhotos(photos);
 
   // Limit the visible quarter-circle by the nearest line of text, including wrapped links.
   const footer = document.querySelector('footer');

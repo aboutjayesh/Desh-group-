@@ -9,16 +9,17 @@ A static redesign for the Devices and System Heterointegration Group. The [group
 GitHub Pages serves the root of the main branch. No build step is required. For a local preview, run `python3 -m http.server 8000` from the repository root and open http://localhost:8000/. Use HTTP for previewing so that site search can read the other pages.
 
 - Edit `index.html` to change the four highlights, the three featured stories or the group introduction.
-- Keep the shared navigation in sync across the homepage and seven main pages. The legacy `about.html` redirects old bookmarks to the homepage or Join us.
-- Search in `script.js` reads the homepage introduction and the sections under `.story` on first use. Each searchable section needs a unique ID and an h2 heading.
+- Keep the shared navigation in sync across the homepage and six main pages. The legacy files `about.html` and `gallery.html` redirect old bookmarks.
+- Group photos live at the top of `join.html`. Keep each photo, its original link and its caption together in a figure with a unique ID. The IDs are used by search and by links from other pages.
+- Search in `script.js` reads the homepage introduction and the sections under `.story` on first use. Each searchable section needs a unique ID and an h2 heading. The slideshow is indexed one photo at a time.
 - `style.css` controls typography, spacing, colours and responsive layouts. `script.js` also handles the menu, highlight controls, touch gestures and legacy section links.
 
 ## Motion and accessibility
 
 [Jayesh’s portfolio](https://aboutjayesh.github.io/) inspired the letter sequence and the brief page transitions. The directional slide change draws on [Codrops’ motion reveal slideshow](https://tympanus.net/codrops/2018/07/26/motion-reveal-slideshow/). The animations use native browser features with no animation library.
 
-- Slide changes are manual. Use the arrow controls, left and right arrow keys, or swipe horizontally.
-- Select a figure on the research or group photos page to open the viewer. Use Escape to close it. The original file link remains available.
+- Homepage highlights advance manually. Group photos on Join us advance every 5.5 seconds while visible. Use the arrows, left and right arrow keys, or swipe horizontally. Manual browsing pauses the slideshow until you press play.
+- Select a photo on Join us or a figure on Research to open the viewer. Use Escape to close it. The original file link remains available.
 - The device’s reduced motion preference disables the animated transitions. Browsers without cross-document view transitions use ordinary page navigation.
 - When replacing an image, update its HTML width and height in the same proportions to reserve space before loading. Update the stylesheet and script version query in the HTML when releasing changes to those files.
 

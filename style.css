@@ -229,9 +229,40 @@ footer::after {
 .papers {padding-left:1.3em}
 .papers li {padding-left:.25em;margin-bottom:20px}
 .papers span {display:block;font-size:1.05rem;margin-top:4px}
-.story .gallery {display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:22px}
-.story .gallery figure {margin:0}
-.news-photo img {max-width:min(300px,100%)}
+
+/* Join us. Let all captions set the row height so the content below stays still. */
+.photo-track {
+  --photo-gap:clamp(14px,2vw,24px);
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--photo-gap);
+  overflow:clip;touch-action:pan-y pinch-zoom;
+}
+.photo-track figure {margin:0;background:var(--panel);min-width:0}
+.photos.ready figure {grid-area:1/1}
+.photo-track figure a:focus-visible {outline-offset:-4px;outline-color:white}
+.photo-track figure img {width:100%;aspect-ratio:4/3;object-fit:cover}
+.photo-track #edtm img {object-position:50% 38%}
+.photo-track figcaption {
+  margin:0;padding:14px 18px 16px;text-align:left;color:var(--charcoal);
+  font-size:clamp(1rem,1.45vw,1.125rem);line-height:1.4;text-wrap:pretty;
+}
+.photo-controls {display:flex;align-items:center;margin-top:6px}
+.photo-count {font-size:1rem;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.photo-position {flex:1;margin-inline:16px 12px;background:var(--panel);height:3px}
+.photo-position::before {
+  content:"";display:block;height:100%;width:calc(100% / var(--total));
+  transform:translateX(calc(100% * var(--index)));background:var(--ochre);
+  transition:transform .55s var(--settle);
+}
+.photo-controls button {width:44px;height:44px;display:grid;place-items:center}
+.photo-controls button:is(:hover,:focus-visible) {background:var(--panel)}
+.photo-controls button::before {content:"";width:11px;height:11px;border:solid currentColor;border-width:0 0 2px 2px}
+.photo-prev::before {transform:translateX(2px) rotate(45deg)}
+.photo-next::before {transform:translateX(-2px) rotate(225deg)}
+.photo-controls .photo-play::before {width:5px;height:14px;border-width:0 3px}
+.photo-controls .photo-play.paused::before {
+  width:0;height:0;border:8px solid transparent;border-left:12px solid currentColor;border-right:0;
+}
+.story .photos+section {border:0;padding-top:0;margin-top:16px}
 @media (max-width:1023px) {
   .navigation .container {padding:0}
   .mobile-nav {width:100%;min-height:44px;display:flex;align-items:center;justify-content:center;gap:12px}
@@ -281,10 +312,9 @@ footer::after {
   @container (width < 23.5em) { .footer-grid {min-block-size:calc(11lh + 36px)} }
   @container (width < 18.25em) { .footer-grid {min-block-size:calc(13lh + 36px)} }
   footer .footer-grid>p:last-child {justify-self:start}
-  .story .gallery {grid-template-columns:1fr}
-  .story .gallery figure img {max-width:100%}
 }
 @media (max-width:550px) {
+  .photo-track {grid-template-columns:minmax(0,1fr)}
   :root {--gutter:1.125rem}
   .mast {column-gap:clamp(14px,4.5vw,24px)}
   .institute {font-size:clamp(12px,3.5vw,15px)}
