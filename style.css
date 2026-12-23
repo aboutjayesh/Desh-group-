@@ -25,7 +25,7 @@ body {
 }
 /* Match Jayesh's portfolio paper, with the grain behind text and figures. */
 @media screen and (forced-colors:none) {
-  body {background-color:#f7f4f0;isolation:isolate}
+  body {isolation:isolate}
   :where(.feature,.side li,.research-page .story > section,footer) {
     position:relative;isolation:isolate;
   }
