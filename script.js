@@ -83,14 +83,15 @@
       totals[group.id] = group.querySelectorAll('.member').length;
     }
     totals.students = totals.doctoral + totals['project-students'];
-    totals.total = totals.faculty + totals.engineers + totals.students;
+    totals.total = totals.faculty + totals.researchers + totals.students;
     for (const field of directory.querySelectorAll('[data-count]')) {
       field.textContent = totals[field.dataset.count];
     }
 
     const groups = [...directory.querySelectorAll('.people-group')];
     const sidebar = directory.querySelectorAll('.side a');
-    const targetFor = hash => hash === '#masters' ? '#project-students' : hash;
+    const oldSections = {'#masters': '#project-students', '#engineers': '#researchers'};
+    const targetFor = hash => oldSections[hash] || hash;
     function selectGroup(hash) {
       for (const group of groups) {
         group.querySelector('details').open = '#' + group.id === hash;
