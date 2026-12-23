@@ -171,6 +171,19 @@ footer {position:relative;overflow:clip;background:var(--gold);color:black;paddi
 footer a:hover {text-decoration-thickness:2px}
 footer .footer-grid>p:last-child {justify-self:end;min-width:170px}
 
+/* Keep the wafer under the paper grain and fade it near the links and symbols. */
+@media screen and (forced-colors:none) {
+  .footer-grid::before {
+    content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+    background:url("assets/img/masthead.webp") center 51% / cover no-repeat;
+    filter:grayscale(1) invert(1);mix-blend-mode:multiply;opacity:.3;
+    mask-image:linear-gradient(90deg,transparent,#0006 22%,#0008 45%,#000 64%,#0005 80%,transparent 96%);
+  }
+  @media (max-width:767px) {
+    .footer-grid::before {opacity:.18;mask-image:linear-gradient(105deg,#0004,#000 70%,#0003)}
+  }
+}
+
 /* Center the whole wheel at the corner. The footer clips it to one quadrant. */
 footer::after {
   --radius:var(--corner-radius,0px);
