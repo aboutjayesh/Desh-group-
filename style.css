@@ -23,6 +23,18 @@ body {
   font: 400 1rem/1.5 brandon-grotesque,"Brandon Grotesque",Jost,Helvetica,Arial,sans-serif;
   -webkit-font-smoothing:antialiased;
 }
+/* Match Jayesh's portfolio paper, with the grain behind text and figures. */
+@media screen and (forced-colors:none) {
+  body {background-color:#f7f4f0;isolation:isolate}
+  :where(.feature,.side li,.research-page .story > section,footer) {
+    position:relative;isolation:isolate;
+  }
+  :where(body,.feature,.side li,.research-page .story > section,footer)::before {
+    content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:url("assets/img/paper-grain.png") repeat;opacity:.35;
+  }
+  body::before {position:fixed}
+}
 main {flex:1}
 img {display:block;max-width:100%;height:auto}
 a {color:inherit;text-underline-offset:3px}
