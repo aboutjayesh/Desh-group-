@@ -87,17 +87,21 @@
     for (const field of directory.querySelectorAll('[data-count]')) {
       field.textContent = totals[field.dataset.count];
     }
+  }
 
-    const groups = [...directory.querySelectorAll('.people-group')];
-    const sidebar = directory.querySelectorAll('.side a');
-    const oldSections = {'#masters': '#project-students', '#engineers': '#researchers'};
+  // Keep People and About disclosures in sync with direct links and search results.
+  const groups = document.querySelectorAll('.story .expandable');
+  if (groups.length) {
+    const sidebar = document.querySelectorAll('.side a');
+    const oldSections = directory ? {'#masters': '#project-students', '#engineers': '#researchers'} : {};
     const targetFor = hash => oldSections[hash] || hash;
     function selectGroup(hash) {
       for (const group of groups) {
         group.querySelector('details').open = '#' + group.id === hash;
       }
+      const sideHash = document.getElementById(hash.slice(1))?.closest('#other') ? '#other' : hash;
       for (const link of sidebar) {
-        if (link.hash === hash) link.setAttribute('aria-current','location');
+        if (link.hash === sideHash) link.setAttribute('aria-current','location');
         else link.removeAttribute('aria-current');
       }
     }

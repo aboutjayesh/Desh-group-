@@ -167,9 +167,14 @@ header ul {padding:0;list-style:none}
   .summary h2 {font-size:1rem;line-height:1.25}
 }
 .introduction {font-size:2rem;line-height:2.5rem;margin-top:30px}
-footer {position:relative;overflow:clip;background:var(--gold);color:black;padding:24px 0 18px;min-height:132px}
+footer {position:relative;container-type:inline-size;overflow:clip;background:var(--gold);color:black;padding:24px 0 18px;min-height:132px}
 footer a:hover {text-decoration-thickness:2px}
 footer .footer-grid>p:last-child {justify-self:end;min-width:170px}
+/* Match the shorter About address to the other footers as the three columns wrap. */
+.footer-grid {min-block-size:4lh}
+@container (width < 70em) { .footer-grid {min-block-size:5lh} }
+@container (width < 54em) { .footer-grid {min-block-size:7lh} }
+@container (width < 46em) { .footer-grid {min-block-size:8lh} }
 
 /* Center the whole wheel at the corner. The footer clips it to one quadrant. */
 footer::after {
@@ -223,7 +228,7 @@ footer::after {
 .papers span {display:block;font-size:1.05rem;margin-top:4px}
 .story .gallery {display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:22px}
 .story .gallery figure {margin:0}
-.news-photo img {max-width:300px}
+.news-photo img {max-width:min(300px,100%)}
 @media (max-width:1023px) {
   .navigation .container {padding:0}
   .mobile-nav {width:100%;min-height:44px;display:flex;align-items:center;justify-content:center;gap:12px}
@@ -264,7 +269,13 @@ footer::after {
   .side {order:2}
   .story .aside-figure {float:none;width:auto;max-width:323px;margin:18px auto}
   .member img,.member.lead img {width:105px}
-  .footer-grid {grid-template-columns:1fr;gap:18px}
+  /* Share spare space between the stacked blocks instead of leaving a gap under the address. */
+  .footer-grid {
+    grid-template-columns:1fr;gap:18px;align-content:space-evenly;
+    min-block-size:calc(10lh + 36px);
+  }
+  @container (width < 23.5em) { .footer-grid {min-block-size:calc(11lh + 36px)} }
+  @container (width < 18.25em) { .footer-grid {min-block-size:calc(13lh + 36px)} }
   footer .footer-grid>p:last-child {justify-self:start}
   .story .gallery {grid-template-columns:1fr}
   .story .gallery figure img {max-width:100%}
@@ -447,28 +458,29 @@ html:has(.viewer[open]) {overflow:hidden;scroll-behavior:auto}
 .people-directory .story h1 {margin-bottom:14px}
 .roster-summary {line-height:1.5;padding-bottom:10px}
 .roster-summary strong {font-weight:600}
-.people-directory .side a[aria-current="location"] {
+.side a[aria-current="location"] {
   background:var(--panel);box-shadow:inset 4px 0 var(--ochre);font-weight:600;
 }
 @media (min-width:768px) and (min-height:440px) {
   .people-directory .side {position:sticky;top:20px;align-self:start}
 }
-.people-directory .story .people-group {padding-top:0;margin-top:18px}
-.people-directory .story .people-group + .people-group {margin-top:0}
-.people-group:last-child {border-bottom:1px solid var(--panel)}
-.people-group summary {
+/* Shared disclosure rows for the People and About pages. */
+.story section.expandable {border-top:1px solid var(--panel);padding-top:0;margin-top:18px}
+.story .expandable + .expandable {margin-top:0}
+.expandable:last-child {border-bottom:1px solid var(--panel)}
+.expandable summary {
   cursor:pointer;list-style:none;display:flex;align-items:center;
   justify-content:space-between;gap:18px;padding:16px 14px 16px 0;
 }
-.people-group summary::-webkit-details-marker {display:none}
-.people-group summary h2 {margin:0;font-size:1.5rem}
-.people-group summary::after {
+.expandable summary::-webkit-details-marker {display:none}
+.expandable summary h2 {margin:0;font-size:1.5rem}
+.expandable summary::after {
   content:"";width:11px;height:11px;flex:none;border-right:2px solid;
   border-bottom:2px solid;transform:translateY(-3px) rotate(45deg);
 }
-.people-group details[open] summary::after {transform:translateY(3px) rotate(225deg)}
-.people-group details[open] summary,.people-group summary:hover {color:#70672e}
-.people-group summary:focus-visible {outline:3px solid var(--link);outline-offset:2px}
+.expandable details[open] summary::after {transform:translateY(3px) rotate(225deg)}
+.expandable details[open] summary,.expandable summary:hover {color:#70672e}
+.expandable summary:focus-visible {outline:3px solid var(--link);outline-offset:2px}
 .people-group .roster {padding-bottom:12px}
 .roster .member + .member {border-top:1px solid var(--panel);margin-top:6px;padding-top:20px}
 .member.profile {
@@ -489,6 +501,6 @@ html:has(.viewer[open]) {overflow:hidden;scroll-behavior:auto}
   .profile-bio {grid-column:1/-1}
 }
 @media (prefers-reduced-motion:no-preference) {
-  .people-group summary::after {transition:transform .23s var(--settle)}
+  .expandable summary::after {transition:transform .23s var(--settle)}
   .people-group details[open] .roster {animation:.32s var(--settle) rise}
 }
