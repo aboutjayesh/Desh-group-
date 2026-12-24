@@ -581,7 +581,7 @@ html:has(.viewer[open]) {overflow:hidden;scroll-behavior:auto}
 .member.lead {flex-wrap:wrap;row-gap:0;padding-bottom:0}
 .member.lead > div {flex:1;min-width:0}
 .member.lead .course-panel {
-  width:100%;border-bottom:0;
+  width:100%;border:0;margin-top:8px;
   /* Keep the portrait in view on direct links when there is room above the list. */
   scroll-margin-top:clamp(1.25rem,100svh - 35rem,17rem);
 }
