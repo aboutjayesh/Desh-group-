@@ -271,7 +271,7 @@ footer.showing-note::after,footer.showing-note .phone-orbit {opacity:0}
 body:has(.join-intro) {overflow-anchor:none}
 .join-intro {--overrun:6px;margin-bottom:calc(-1 * var(--overrun))}
 .join-intro > header {position:sticky;top:0;z-index:6}
-.join-intro > .photos {margin-top:var(--nav-row-height)}
+.join-intro > .photos {margin-top:calc(var(--nav-row-height) - 5mm)}
 .join-intro .crumbs {margin-bottom:0;padding-block:26px var(--overrun)}
 .join-intro :is(.photos, .photo-track figure) {scroll-margin-top:100vh}
 .join-page {--join-inset:27px;scroll-margin-top:0}
