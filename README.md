@@ -9,7 +9,8 @@ A static redesign for the Devices and System Heterointegration Group. The [group
 GitHub Pages serves the root of the main branch. No build step is required. For a local preview, run `python3 -m http.server 8000` from the repository root and open http://localhost:8000/. Use HTTP for previewing so that site search can read the other pages.
 
 - Edit `index.html` to change the four highlights, the three featured stories or the group introduction.
-- Keep the shared navigation in sync across the homepage and six main pages. The legacy files `about.html` and `gallery.html` redirect old bookmarks.
+- Keep the shared navigation in sync across the homepage and five main pages. About us and the DESH logo both link to the homepage. The legacy files `about.html`, `teaching.html` and `gallery.html` redirect old bookmarks.
+- Update the laboratory and lecture courses in the `#courses` section of `join.html`. The group leader’s profile links to that section.
 - Group photos live at the top of `join.html`. Keep each photo, its original link and its caption together in a figure with a unique ID. The IDs are used by search and by links from other pages.
 - Search in `script.js` reads the homepage introduction and the sections under `.story` on first use. Each searchable section needs a unique ID and an h2 heading. The slideshow is indexed one photo at a time.
 - `style.css` controls typography, spacing, colours and responsive layouts. `script.js` also handles the menu, highlight controls, touch gestures and legacy section links.

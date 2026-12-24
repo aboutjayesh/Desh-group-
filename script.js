@@ -149,12 +149,12 @@
   const norm = s => s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   async function loadPages() {
     const home = document.querySelector('.mast-logo');
-    const pages = [home, ...menu.querySelectorAll(':scope > li > a')];
+    const pages = [...menu.querySelectorAll(':scope > li > a')];
     const list = await Promise.allSettled(pages.map(async link => {
       const response = await fetch(link.href);
       if (!response.ok) throw Error('Page unavailable');
       const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
-      const title = link === home ? 'Home' : doc.querySelector('h1').textContent;
+      const title = link.href === home.href ? link.textContent : doc.querySelector('h1').textContent;
       const entries = doc.querySelectorAll('.introduction, .story section:not(.photos), .photo-track figure');
       return Array.from(entries, section => {
         const heading = section.closest('section').querySelector('h2').textContent;
@@ -471,7 +471,7 @@
   const highlights = document.querySelector('.highlights');
   if (!highlights) return;
   const previous = {about:'#group',people:'people.html',research:'research.html',publications:'publications.html',
-    teaching:'teaching.html',news:'news.html',join:'join.html',contact:'join.html#enquiries'};
+    teaching:'join.html#courses',news:'news.html',join:'join.html',contact:'join.html#enquiries'};
   function followLegacyLink() {
     const oldKey = location.hash.slice(1);
     if (Object.hasOwn(previous,oldKey)) location.replace(previous[oldKey]);
