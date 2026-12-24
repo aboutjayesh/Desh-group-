@@ -14,6 +14,7 @@
   --panel: #dee0e1;
   --gray: #525356;
   --gutter: 1.5rem;
+  --nav-row-height: calc(3.8 * .875rem);
 }
 * {box-sizing:border-box}
 body, p, h1, h2, h3, figure, ul {margin:0}
@@ -89,7 +90,7 @@ header ul {padding:0;list-style:none}
 .navigation .container {padding-inline:.75rem}
 #menu {display:flex;justify-content:space-between}
 #menu>li {display:flex;position:relative;align-items:stretch}
-#menu>li>a {display:flex;align-items:center;padding:0 15px;min-height:3.8em;line-height:1.1}
+#menu>li>a {display:flex;align-items:center;padding:0 15px;min-height:var(--nav-row-height);line-height:1.1}
 #menu>li:has(.disclose)>a {padding-right:4px}
 .disclose {width:25px;display:grid;place-items:center}
 .disclose::before,.mobile-nav span {
@@ -270,6 +271,7 @@ footer.showing-note::after,footer.showing-note .phone-orbit {opacity:0}
 body:has(.join-intro) {overflow-anchor:none}
 .join-intro {--overrun:6px;margin-bottom:calc(-1 * var(--overrun))}
 .join-intro > header {position:sticky;top:0;z-index:6}
+.join-intro > .photos {margin-top:var(--nav-row-height)}
 .join-intro .crumbs {margin-bottom:0;padding-block:26px var(--overrun)}
 .join-intro :is(.photos, .photo-track figure) {scroll-margin-top:100vh}
 .join-page {--join-inset:27px;scroll-margin-top:0}
@@ -315,13 +317,14 @@ body:has(.join-intro) {overflow-anchor:none}
   .photo-track {--visible:2}
 }
 @media (max-width:1023px) {
+  :root {--nav-row-height:44px}
   .join-intro > header {max-height:100vh;max-height:100dvh;overflow-y:auto}
   .navigation .container {padding:0}
-  .mobile-nav {width:100%;min-height:44px;display:flex;align-items:center;justify-content:center;gap:12px}
+  .mobile-nav {width:100%;min-height:var(--nav-row-height);display:flex;align-items:center;justify-content:center;gap:12px}
   #menu {display:none}
   #menu.open {display:block}
   #menu>li {flex-wrap:wrap;border-top:1px solid #454649}
-  #menu>li>a {flex:1;min-height:44px;padding-inline:24px}
+  #menu>li>a {flex:1;padding-inline:24px}
   .disclose {width:56px}
   .submenu {position:static;flex:0 0 100%;border-width:3px}
   .submenu a {padding-left:36px}
