@@ -89,9 +89,11 @@
     }
   }
 
-  // Keep People and Join us disclosures in sync with direct links and search results.
+  // Keep the People disclosures and both sidebars in sync with direct links.
+  const infoPage = 'site-info.html';
+  const joinPage = document.querySelector('.join-page');
   const groups = document.querySelectorAll('.story .expandable');
-  if (groups.length) {
+  if (directory || joinPage) {
     const sidebar = document.querySelectorAll('.side a');
     const oldSections = directory ? {'#masters': '#project-students', '#engineers': '#researchers'} : {};
     const targetFor = hash => oldSections[hash] || hash;
@@ -99,7 +101,7 @@
       for (const group of groups) {
         group.querySelector('details').open = '#' + group.id === hash;
       }
-      const parent = document.getElementById(hash.slice(1))?.closest('#faculty, #other, #photos');
+      const parent = document.getElementById(hash.slice(1))?.closest('#faculty, #photos');
       const sideHash = parent ? '#' + parent.id : hash;
       for (const link of sidebar) {
         if (link.hash === sideHash) link.setAttribute('aria-current','location');
@@ -110,8 +112,12 @@
     // Open the requested panel before the browser measures the anchor position.
     function followLocation() {
       const hash = targetFor(location.hash);
-      if (!directory && hash === '#courses') {
+      if (joinPage && hash === '#courses') {
         location.replace('people.html#courses');
+        return;
+      }
+      if (joinPage && ['#privacy', '#credits', '#other'].includes(hash)) {
+        location.replace(infoPage + (hash === '#other' ? '' : hash));
         return;
       }
       selectGroup(hash);
@@ -153,7 +159,7 @@
   const norm = s => s.normalize('NFKD').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
   async function loadPages() {
     const home = document.querySelector('.mast-logo');
-    const pages = [...menu.querySelectorAll(':scope > li > a')];
+    const pages = [...menu.querySelectorAll(':scope > li > a'), new URL(infoPage, document.baseURI)];
     const list = await Promise.allSettled(pages.map(async link => {
       const response = await fetch(link.href);
       if (!response.ok) throw Error('Page unavailable');
@@ -521,11 +527,11 @@
   }
 
   const footer = document.querySelector('footer');
-  // Read the same copy as Join us → Other. The original links still work
-  // without JavaScript, on a modified click or if the page cannot be read.
+  // The standalone information page doubles as the source for the footer.
   function setupFooter() {
     const contacts = footer.querySelector('.footer-grid');
-    const links = [...contacts.querySelectorAll('a[href^="join.html#"]')];
+    const noteSelector = `a[href^="${infoPage}#"]`;
+    const links = [...contacts.querySelectorAll(noteSelector)];
     let current = contacts, origin, pending, finish, request = 0;
     function makeNote(doc, link) {
       const source = doc.querySelector(link.hash);
@@ -547,17 +553,14 @@
       heading.after(other.cloneNode(true));
       const copy = note.querySelector('.footer-copy');
       for (const p of source.querySelectorAll('p')) copy.append(p.cloneNode(true));
-      for (const a of copy.querySelectorAll('a[href^="#"]')) a.href = 'join.html' + a.hash;
+      for (const a of copy.querySelectorAll('a[href^="#"]')) a.href = infoPage + a.hash;
       return [link.hash, note];
     }
     function prepare() {
       if (!pending) pending = (async () => {
-        let doc = document;
-        if (!photos) {
-          const response = await fetch('join.html');
-          if (!response.ok) throw Error('Join us unavailable');
-          doc = new DOMParser().parseFromString(await response.text(), 'text/html');
-        }
+        const response = await fetch(infoPage);
+        if (!response.ok) throw Error('Site information unavailable');
+        const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
         const notes = new Map(links.map(link => makeNote(doc, link)));
         footer.append(...notes.values());
         return notes;
@@ -616,7 +619,7 @@
     }
     footer.addEventListener('click', async event => {
       if (event.target.closest('.footer-heading button')) { swap(contacts); return; }
-      const link = event.target.closest('a[href^="join.html#"]');
+      const link = event.target.closest(noteSelector);
       if (!link || !links.some(item => item.hash === link.hash) ||
           event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
       event.preventDefault();

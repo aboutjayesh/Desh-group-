@@ -12,7 +12,7 @@ GitHub Pages serves the root of the main branch. No build step is required. For 
 - Keep the shared navigation in sync across the homepage and five main pages. About us and the DESH logo both link to the homepage. The legacy files `about.html`, `teaching.html` and `gallery.html` redirect old bookmarks.
 - Update the laboratory and lecture courses in `people.html` under the group leader’s profile. The `#courses` link opens that dropdown directly.
 - Group photos live at the top of `join.html`. Keep each photo, its original link and its caption together in a figure with a unique ID. The IDs are used by search and by links from other pages.
-- Edit privacy and credit information under `#other` in `join.html`. The footer reads those same paragraphs and links on every page. Keep the section IDs `privacy` and `credits` intact so direct links keep working.
+- Edit privacy and credit information in `site-info.html`. The footer reads those same paragraphs and links on every page. Keep the section IDs `privacy` and `credits` intact so direct links keep working.
 - Search in `script.js` reads the homepage introduction and the sections under `.story` on first use. Each searchable section needs a unique ID and an h2 heading. The slideshow is indexed one photo at a time.
 - `style.css` controls typography, spacing, colours and responsive layouts. `script.js` also handles the menu, highlight controls, touch gestures and legacy section links.
 
@@ -22,7 +22,7 @@ GitHub Pages serves the root of the main branch. No build step is required. For 
 
 - Homepage highlights advance manually. Group photos on Join us advance every 5.5 seconds while visible. Use the arrows, left and right arrow keys, or swipe horizontally. Manual browsing pauses the slideshow until you press play.
 - The full-width photo strip fits one to three images. When a downward scroll ends near the Join us menu, the menu and text settle into place together. Scrolling again interrupts the movement.
-- Privacy and Image credits open in the yellow footer. Use Close or Escape to bring the contact details back. The links lead to the Join us sections when scripting is unavailable.
+- Privacy and Image credits open in the yellow footer. Use Close or Escape to bring the contact details back. The links open the same information in `site-info.html` when scripting is unavailable.
 - Select a photo on Join us or a figure on Research to open the viewer. Use Escape to close it. The original file link remains available.
 - The device’s reduced motion preference disables the animated transitions. Browsers without cross-document view transitions use ordinary page navigation.
 - When replacing an image, update its HTML width and height in the same proportions to reserve space before loading. Update the stylesheet and script version query in the HTML when releasing changes to those files.
@@ -31,4 +31,4 @@ GitHub Pages serves the root of the main branch. No build step is required. For 
 
 The layout draws on [MIT Microsystems Technology Laboratories](https://www.mtl.mit.edu/). The DESH wordmark is a design proposal. The stylesheet prefers an installed copy of Brandon Grotesque and includes [Jost](https://github.com/google/fonts/tree/main/ofl/jost) under the [SIL Open Font License](assets/fonts/OFL.txt). A DESH web font licence would be needed to serve Brandon Grotesque to every visitor.
 
-The [faculty profile](https://www.ee.iitb.ac.in/people/faculty/veeresh-deshpande/) provides contact details. Selected papers link directly to their DOI records. Local images include DESH figures, portraits, photographs and the IIT Bombay emblem. See [image credits](join.html#credits) for their sources and the CC BY 2.0 credits for the two illustrative wafer photographs. Retain these credits when using the images.
+The [faculty profile](https://www.ee.iitb.ac.in/people/faculty/veeresh-deshpande/) provides contact details. Selected papers link directly to their DOI records. Local images include DESH figures, portraits, photographs and the IIT Bombay emblem. See [image credits](site-info.html#credits) for their sources and the CC BY 2.0 credits for the two illustrative wafer photographs. Retain these credits when using the images.

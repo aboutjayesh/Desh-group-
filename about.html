@@ -9,15 +9,15 @@
     // Preserve bookmarks to the former About page and its individual sections.
     const destinations = {
       '#contact': 'join.html#enquiries',
-      '#other': 'join.html#other',
-      '#privacy': 'join.html#privacy',
-      '#credits': 'join.html#credits'
+      '#other': 'site-info.html',
+      '#privacy': 'site-info.html#privacy',
+      '#credits': 'site-info.html#credits'
     };
     location.replace(destinations[location.hash] || './#group');
   </script>
 </head>
 <body>
   <p>Read about <a href="./#group">our research group</a> on the homepage.</p>
-  <p><a href="join.html#enquiries">Research enquiries</a> · <a href="join.html#privacy">Privacy and reuse</a> · <a href="join.html#credits">Image credits</a></p>
+  <p><a href="join.html#enquiries">Research enquiries</a> · <a href="site-info.html#privacy">Privacy and reuse</a> · <a href="site-info.html#credits">Image credits</a></p>
 </body>
 </html>
