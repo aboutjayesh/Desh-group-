@@ -10,7 +10,7 @@ GitHub Pages serves the root of the main branch. No build step is required. For 
 
 - Edit `index.html` to change the four highlights, the three featured stories or the group introduction.
 - Keep the shared navigation in sync across the homepage and five main pages. About us and the DESH logo both link to the homepage. The legacy files `about.html`, `teaching.html` and `gallery.html` redirect old bookmarks.
-- Update the laboratory and lecture courses in the `#courses` section of `join.html`. The group leader’s profile links to that section.
+- Update the laboratory and lecture courses in `people.html` under the group leader’s profile. The `#courses` link opens that dropdown directly.
 - Group photos live at the top of `join.html`. Keep each photo, its original link and its caption together in a figure with a unique ID. The IDs are used by search and by links from other pages.
 - Edit privacy and credit information under `#other` in `join.html`. The footer reads those same paragraphs and links on every page. Keep the section IDs `privacy` and `credits` intact so direct links keep working.
 - Search in `script.js` reads the homepage introduction and the sections under `.story` on first use. Each searchable section needs a unique ID and an h2 heading. The slideshow is indexed one photo at a time.

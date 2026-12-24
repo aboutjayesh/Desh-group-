@@ -79,7 +79,7 @@
   const directory = document.querySelector('.people-directory');
   if (directory) {
     const totals = {};
-    for (const group of directory.querySelectorAll('.story section:not(#alumni)')) {
+    for (const group of directory.querySelectorAll('.story > section:not(#alumni)')) {
       totals[group.id] = group.querySelectorAll('.member').length;
     }
     totals.students = totals.doctoral + totals['project-students'];
@@ -99,7 +99,7 @@
       for (const group of groups) {
         group.querySelector('details').open = '#' + group.id === hash;
       }
-      const parent = document.getElementById(hash.slice(1))?.closest('#other, #photos');
+      const parent = document.getElementById(hash.slice(1))?.closest('#faculty, #other, #photos');
       const sideHash = parent ? '#' + parent.id : hash;
       for (const link of sidebar) {
         if (link.hash === sideHash) link.setAttribute('aria-current','location');
@@ -110,6 +110,10 @@
     // Open the requested panel before the browser measures the anchor position.
     function followLocation() {
       const hash = targetFor(location.hash);
+      if (!directory && hash === '#courses') {
+        location.replace('people.html#courses');
+        return;
+      }
       selectGroup(hash);
       if (hash !== location.hash) {
         history.replaceState(history.state, '', hash);
@@ -157,10 +161,13 @@
       const title = link.href === home.href ? link.textContent : doc.querySelector('h1').textContent;
       const entries = doc.querySelectorAll('.introduction, .story section:not(.photos), .photo-track figure');
       return Array.from(entries, section => {
-        const heading = section.closest('section').querySelector('h2').textContent;
-        const text = tidy(Array.from(section.querySelectorAll('h3,p,li,figcaption,tr'), el =>
-          el.tagName === 'TR' ? [...el.cells].map(c => c.textContent).join(' ') : el.textContent
-        ).join(' '));
+        const owner = section.closest('section');
+        const heading = owner.querySelector('h2,h3').textContent;
+        // Nested sections such as the course list have their own search result.
+        const text = tidy([...section.querySelectorAll('h3,h4,p,li,figcaption,tr')]
+          .filter(el => el.closest('section') === owner)
+          .map(el => el.tagName === 'TR' ? [...el.cells].map(c => c.textContent).join(' ') : el.textContent)
+          .join(' '));
         return {label: title + ' / ' + heading, text, href:link.href+'#'+section.id};
       });
     }));
@@ -656,7 +663,7 @@
   const highlights = document.querySelector('.highlights');
   if (!highlights) return;
   const previous = {about:'#group',people:'people.html',research:'research.html',publications:'publications.html',
-    teaching:'join.html#courses',news:'news.html',join:'join.html',contact:'join.html#enquiries'};
+    teaching:'people.html#courses',news:'news.html',join:'join.html',contact:'join.html#enquiries'};
   function followLegacyLink() {
     const oldKey = location.hash.slice(1);
     if (Object.hasOwn(previous,oldKey)) location.replace(previous[oldKey]);

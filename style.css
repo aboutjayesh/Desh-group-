@@ -343,6 +343,7 @@ footer.showing-note::after {opacity:0}
   .side {order:2}
   .join-page .side {order:0}
   .join-page .side ul {display:grid;grid-template-columns:1fr 1fr;column-gap:1px}
+  .join-page .side li:last-child:nth-child(odd) {grid-column:1/-1}
   .join-page .side a {height:100%;display:flex;align-items:center;line-height:1.25}
   .story .aside-figure {float:none;width:auto;max-width:323px;margin:18px auto}
   .member img,.member.lead img {width:105px}
@@ -561,15 +562,23 @@ html:has(.viewer[open]) {overflow:hidden;scroll-behavior:auto}
 .expandable details[open] summary::after {transform:translateY(3px) rotate(225deg)}
 .expandable details[open] summary,.expandable summary:hover {color:#70672e}
 .expandable summary:focus-visible {outline:3px solid var(--link);outline-offset:2px}
+/* Keep the courses inside the group leader's profile, below the portrait and bio. */
+.member.lead {flex-wrap:wrap;row-gap:0;padding-bottom:0}
+.member.lead > div {flex:1;min-width:0}
+.member.lead .course-panel {
+  width:100%;border-bottom:0;
+  /* Keep the portrait in view on direct links when there is room above the list. */
+  scroll-margin-top:clamp(1.25rem,100svh - 35rem,17rem);
+}
+.story #faculty + section {margin-top:0}
 .course-panel details[open] {
   box-shadow:inset 4px 0 var(--ochre);
   padding-inline:clamp(16px,2vw,26px);
 }
 .course-panel details[open] summary {color:var(--charcoal);padding-right:0}
-.course-panel summary h2 {font-size:clamp(1.25rem,6vw,1.5rem);text-wrap:balance}
-.story .course-panel + section {margin-top:0}
+.course-panel summary h3 {margin:0;color:inherit;font-size:clamp(1.125rem,5.6vw,1.375rem);font-weight:450;text-wrap:balance}
 .course-list {container-type:inline-size;padding:4px 0 22px;font-size:1.125rem}
-.course-list h3 {font-size:1.25rem;font-weight:550}
+.course-list h4 {margin:0 0 8px;color:#70672e;font-size:1.25rem;line-height:1.35;font-weight:550}
 .course-list ul {padding:0;list-style:none}
 .course-list li {
   display:grid;grid-template-columns:4.25em 1fr auto;gap:0 14px;align-items:baseline;
