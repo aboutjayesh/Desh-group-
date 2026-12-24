@@ -265,9 +265,16 @@ footer.showing-note::after,footer.showing-note .phone-orbit {opacity:0}
 .papers li {padding-left:.25em;margin-bottom:20px}
 .papers span {display:block;font-size:1.05rem;margin-top:4px}
 
-/* Leave enough room to align the menu even when all the text fits on a tall screen. */
+/* Confine the sticky header to the gallery. The last 6px absorb the snap's
+   small overrun so only the content moves as it settles. */
+body:has(.join-intro) {overflow-anchor:none}
+.join-intro {--overrun:6px;margin-bottom:calc(-1 * var(--overrun))}
+.join-intro > header {position:sticky;top:0;z-index:6}
+.join-intro .crumbs {margin-bottom:0;padding-block:26px var(--overrun)}
+.join-intro :is(.photos, .photo-track figure) {scroll-margin-top:100vh}
+.join-page {--join-inset:27px;scroll-margin-top:0}
+.join-page .inner-page {padding-top:var(--join-inset)}
 .join-page .columns {
-  --join-inset:24px;
   scroll-margin-top:var(--join-inset);
   min-height:calc(100svh - var(--join-inset) - 64px);
 }
@@ -308,6 +315,7 @@ footer.showing-note::after,footer.showing-note .phone-orbit {opacity:0}
   .photo-track {--visible:2}
 }
 @media (max-width:1023px) {
+  .join-intro > header {max-height:100vh;max-height:100dvh;overflow-y:auto}
   .navigation .container {padding:0}
   .mobile-nav {width:100%;min-height:44px;display:flex;align-items:center;justify-content:center;gap:12px}
   #menu {display:none}
@@ -364,9 +372,8 @@ footer.showing-note::after,footer.showing-note .phone-orbit {opacity:0}
 @media (max-width:550px) {
   .photos .photo-track {--visible:1}
   .photo-track figure img {aspect-ratio:4/3}
-  .join-page .inner-page {padding-top:14px}
-  .join-page .columns {--join-inset:16px}
-  .join-page .crumbs {margin-bottom:16px}
+  .join-intro .crumbs {padding-top:14px}
+  .join-page {--join-inset:16px}
   .join-page .side a {padding-inline:12px}
   :root {--gutter:1.125rem}
   .mast {column-gap:clamp(14px,4.5vw,24px)}

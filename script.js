@@ -357,7 +357,7 @@
     });
     swipe(dialog, turn);
   }
-  const figures = [...document.querySelectorAll('main figure > a[href]')].filter(a => a.querySelector('img'));
+  const figures = [...document.querySelectorAll(':is(main, .photos) figure > a[href]')].filter(a => a.querySelector('img'));
   if (figures.length && typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
     setupViewer(figures);
   }
@@ -459,10 +459,18 @@
     }
   }
 
-  // Let the browser scroll normally. Only settle a downward gesture that ends
-  // near the start of the Join us columns, once per pass through the photos.
+  // Settle the columns just below the header once per pass through the photos.
+  // Use its height, not its moving bottom edge, for gestures that overshoot.
   function setupJoinSnap(columns) {
-    const distance = () => columns.getBoundingClientRect().top - parseFloat(getComputedStyle(columns).scrollMarginTop);
+    const header = document.querySelector('.join-intro > header');
+    const distance = () => columns.getBoundingClientRect().top - header.getBoundingClientRect().height
+      - parseFloat(getComputedStyle(columns).scrollMarginTop);
+    // Tab and Shift+Tab can otherwise focus a control behind the pinned header.
+    header.parentElement.addEventListener('focusin', e => {
+      if (header.contains(e.target) || !e.target.matches(':focus-visible')) return;
+      const gap = e.target.getBoundingClientRect().top - header.getBoundingClientRect().height - 8;
+      if (gap < 0) window.scrollBy({top:gap, behavior:'instant'});
+    });
     const reach = () => Math.min(185, innerHeight * .22);
     let idle, frame, startY, lastY = scrollY, touching = false, armed = true;
     function cancel() {
@@ -472,7 +480,7 @@
     }
     function start() {
       cancel();
-      if (reduced.matches || document.querySelector('.viewer[open]')) return;
+      if (reduced.matches || !panel.hidden || menu.classList.contains('open') || document.querySelector('.viewer[open]')) return;
       // A passive wheel event can arrive after the compositor moved the page.
       const gap = distance() + scrollY - lastY;
       if (gap > reach()) armed = true;

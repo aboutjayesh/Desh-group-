@@ -21,7 +21,7 @@ GitHub Pages serves the root of the main branch. No build step is required. For 
 [Jayesh’s portfolio](https://aboutjayesh.github.io/) inspired the letter sequence and the brief page transitions. The directional slide change draws on [Codrops’ motion reveal slideshow](https://tympanus.net/codrops/2018/07/26/motion-reveal-slideshow/). The animations use native browser features with no animation library.
 
 - Homepage highlights advance manually. Group photos on Join us advance every 5.5 seconds while visible. Use the arrows, left and right arrow keys, or swipe horizontally. Manual browsing pauses the slideshow until you press play.
-- The full-width photo strip fits one to three images. When a downward scroll ends near the Join us menu, the menu and text settle into place together. Scrolling again interrupts the movement.
+- The full-width photo strip fits one to three images. On Join us, the photos slide under the header until the menu and text settle below it. The header then scrolls with the page. Scrolling again interrupts the snap.
 - Privacy and Image credits open in the yellow footer. Use Close or Escape to bring the contact details back. The links open the same information in `site-info.html` when scripting is unavailable.
 - Select a photo on Join us or a figure on Research to open the viewer. Use Escape to close it. The original file link remains available.
 - The device’s reduced motion preference disables the animated transitions. Browsers without cross-document view transitions use ordinary page navigation.
