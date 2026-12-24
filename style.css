@@ -216,10 +216,15 @@ footer::after {
   background:url("assets/img/desh-circuit.svg?v=corner-1") center / contain no-repeat;
   transition:opacity .25s;
 }
-footer.showing-note::after {opacity:0}
+.phone-orbit {
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .25s;
+  stroke:#514923;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;fill:none;
+}
+footer:has(.phone-orbit)::after {display:none}
+footer.showing-note::after,footer.showing-note .phone-orbit {opacity:0}
 @keyframes footer-orbit {to {transform:rotate(1turn)}}
 @media (prefers-reduced-motion:no-preference) {
-  footer::after {animation:footer-orbit 84s linear infinite}
+  footer::after,.phone-orbit > g > g {animation:footer-orbit 84s linear infinite}
 }
 
 /* Interior pages */

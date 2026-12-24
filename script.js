@@ -637,12 +637,53 @@
   }
   if (footer) setupFooter();
 
-  // Limit the visible quarter-circle by the nearest line of text, including wrapped links.
+  // Keep the same symbols and rotation on phones, with independent size and path.
   if (footer && window.ResizeObserver) {
+    const stacked = matchMedia('(max-width:767px)');
+    const svg = name => document.createElementNS('http://www.w3.org/2000/svg', name);
+    const orbit = svg('svg');
+    orbit.classList.add('phone-orbit');
+    orbit.setAttribute('aria-hidden', 'true');
+    orbit.setAttribute('focusable', 'false');
+    const centre = orbit.appendChild(svg('g'));
+    const wheel = centre.appendChild(svg('g'));
+    const symbols = ['package', 'wave', 'atom', 'fet', 'hbar', 'wafer', 'ic'];
+    function fitPhoneOrbit(box, lines, baseRadius) {
+      // The drawn arc meets the bottom at 52% of the width. Its centre sits
+      // beyond the right edge, so it meets that edge about 24% down the strip.
+      const radius = Math.min(box.width * .6, box.height * .78);
+      let offset = Math.max(0, radius - box.width * .48);
+      // The original wheel uses a 256-unit radius and larger marks in tight spaces.
+      const compact = baseRadius <= 96;
+      const scale = 1.3 * baseRadius / 256 * (compact ? 1.6 : 1);
+      // Allow for the outermost stroke of any symbol plus a 9px gap to text.
+      const clearance = radius + 28 * scale + 9;
+      for (const {dx, dy} of lines) {
+        if (dy < clearance) {
+          offset = Math.max(offset, Math.sqrt(clearance ** 2 - dy ** 2) - dx);
+        }
+      }
+      centre.setAttribute('transform', 'translate(' + (box.width + offset) + ' ' + box.height + ')');
+      const count = symbols.length * (compact ? 1 : 2);
+      if (wheel.childElementCount !== count) {
+        wheel.replaceChildren();
+        for (let i = 0; i < count; i++) {
+          const mark = svg('use');
+          mark.setAttribute('href', 'assets/img/desh-circuit.svg?v=corner-1#' + symbols[i % symbols.length]);
+          wheel.append(mark);
+        }
+      }
+      [...wheel.children].forEach((mark, i) => {
+        const angle = -45 + 360 * (i % symbols.length) / symbols.length + (i >= symbols.length ? 180 : 0);
+        mark.setAttribute('transform', `rotate(${angle}) translate(0 -${radius}) scale(${scale})`);
+      });
+      if (!orbit.isConnected) footer.append(orbit);
+    }
     function fitOrbit() {
       if (footer.classList.contains('showing-note')) return;
       const box = footer.getBoundingClientRect();
       const range = document.createRange();
+      const lines = [];
       let radius = Math.min(168, box.height - 10);
       for (const paragraph of footer.querySelectorAll('.footer-grid p')) {
         range.selectNodeContents(paragraph);
@@ -650,12 +691,19 @@
           if (!rect.width) continue;
           const dx = Math.max(0, box.right - rect.right);
           const dy = Math.max(0, box.bottom - rect.bottom);
+          lines.push({dx, dy});
           radius = Math.min(radius, Math.hypot(dx, dy) - 12);
         }
       }
-      footer.style.setProperty('--corner-radius', Math.max(0, Math.floor(radius)) + 'px');
+      radius = Math.max(0, Math.floor(radius));
+      if (stacked.matches) fitPhoneOrbit(box, lines, radius);
+      else orbit.remove();
+      footer.style.setProperty('--corner-radius', radius + 'px');
     }
-    new ResizeObserver(fitOrbit).observe(footer);
+    const sizes = new ResizeObserver(fitOrbit);
+    sizes.observe(footer);
+    sizes.observe(footer.querySelector('.footer-grid'));
+    stacked.addEventListener('change', fitOrbit);
     document.fonts.ready.then(fitOrbit);
   }
 
