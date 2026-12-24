@@ -120,7 +120,7 @@
     window.addEventListener('hashchange', followLocation);
     window.addEventListener('pageshow', e => { if (e.persisted) followLocation(); });
     document.addEventListener('click', e => {
-      if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
       const link = e.target.closest('a[href]');
       if (link && link.origin === location.origin && link.pathname === location.pathname && link.hash) {
         selectGroup(targetFor(link.hash));
@@ -344,7 +344,7 @@
     });
     swipe(dialog, turn);
   }
-  const figures = [...document.querySelectorAll('.story figure > a[href]')].filter(a => a.querySelector('img'));
+  const figures = [...document.querySelectorAll('main figure > a[href]')].filter(a => a.querySelector('img'));
   if (figures.length && typeof HTMLDialogElement !== 'undefined' && HTMLDialogElement.prototype.showModal) {
     setupViewer(figures);
   }
@@ -357,11 +357,10 @@
     const play = controls.querySelector('.photo-play');
     const count = controls.querySelector('.photo-count');
     const status = photos.querySelector('.photo-status');
-    const single = matchMedia('(max-width:550px)');
     const total = cards.length;
     // Fall back to the static grid if there aren't enough photos to loop.
     if (total < 4 || !('inert' in HTMLElement.prototype)) return;
-    let current = 0, timer, hovering = false, visible = true;
+    let current = 0, timer, hovering = false, visible = true, slots;
     let paused = reduced.matches;
     const position = slot => 'translateX(calc(' + slot + ' * (100% + var(--photo-gap))))';
     const number = i => String(i).padStart(2,'0');
@@ -380,11 +379,13 @@
     }
     function show(index, step = 0) {
       current = (index + total) % total;
+      slots = Number(getComputedStyle(track).getPropertyValue('--visible'));
       cards.forEach((card, i) => {
-        // Keep one card just outside the left edge, ready for a reverse swipe.
-        const slot = (i - current + total + 1) % total - 1;
+        // The departing card ends just beyond the edge it crosses, in either direction.
+        const offset = (i - current + total) % total;
+        const slot = step >= 0 && offset === total - 1 ? -1 : offset;
         card.getAnimations().forEach(animation => animation.cancel());
-        card.inert = slot < 0 || slot >= (single.matches ? 1 : 2);
+        card.inert = slot < 0 || slot >= slots;
         card.style.transform = position(slot);
         if (step) {
           move(card, [{transform:position(slot + step)}, {transform:position(slot)}],
@@ -417,7 +418,9 @@
     results.addEventListener('click', e => {
       if (e.target.closest('a')?.href === location.href) followPhoto();
     });
-    single.addEventListener('change', () => show(current));
+    window.addEventListener('resize', () => {
+      if (Number(getComputedStyle(track).getPropertyValue('--visible')) !== slots) show(current);
+    });
     reduced.addEventListener('change', () => pause(true));
     controls.querySelector('.photo-prev').addEventListener('click', () => manual(-1));
     controls.querySelector('.photo-next').addEventListener('click', () => manual(1));
@@ -442,17 +445,199 @@
       }).observe(track);
     }
   }
+
+  // Let the browser scroll normally. Only settle a downward gesture that ends
+  // near the start of the Join us columns, once per pass through the photos.
+  function setupJoinSnap(columns) {
+    const distance = () => columns.getBoundingClientRect().top - parseFloat(getComputedStyle(columns).scrollMarginTop);
+    const reach = () => Math.min(185, innerHeight * .22);
+    let idle, frame, startY, lastY = scrollY, touching = false, armed = true;
+    function cancel() {
+      clearTimeout(idle);
+      cancelAnimationFrame(frame);
+      startY = undefined;
+    }
+    function start() {
+      cancel();
+      if (reduced.matches || document.querySelector('.viewer[open]')) return;
+      // A passive wheel event can arrive after the compositor moved the page.
+      const gap = distance() + scrollY - lastY;
+      if (gap > reach()) armed = true;
+      if (armed && gap > 0) startY = lastY;
+    }
+    function settleColumns() {
+      if (touching || startY === undefined || scrollY <= startY) return;
+      const dy = distance();
+      if (dy > reach()) return;
+      armed = false;
+      startY = undefined;
+      if (dy < -48 || Math.abs(dy) < 2 || reduced.matches) return;
+      const from = scrollY, began = performance.now();
+      // Ease past the target by at most six pixels, then land on the gutter.
+      const overshoot = Math.sign(dy) * Math.min(6, Math.abs(dy) * .075);
+      function tick(now) {
+        const t = Math.max(0, Math.min(1, (now - began) / 360));
+        const shift = t < .65 ? (dy + overshoot) * (1 - (1 - t/.65) ** 3)
+          : dy + overshoot * (1 + Math.cos(Math.PI * (t-.65)/.35)) / 2;
+        window.scrollTo({top: from + shift, behavior:'instant'});
+        if (t < 1) frame = requestAnimationFrame(tick);
+      }
+      frame = requestAnimationFrame(tick);
+    }
+    function afterScroll() {
+      lastY = scrollY;
+      if (startY === undefined || touching) return;
+      clearTimeout(idle);
+      idle = setTimeout(settleColumns, 95);
+    }
+    window.addEventListener('wheel', e => {
+      if (e.deltaY > 0 && !e.ctrlKey && Math.abs(e.deltaX) < e.deltaY) start();
+      else cancel();
+    }, {passive:true});
+    window.addEventListener('touchstart', e => {
+      touching = true;
+      if (e.touches.length === 1) start();
+      else cancel();
+    }, {passive:true});
+    window.addEventListener('touchend', () => { touching = false; afterScroll(); }, {passive:true});
+    window.addEventListener('touchcancel', () => { touching = false; cancel(); }, {passive:true});
+    window.addEventListener('scroll', afterScroll, {passive:true});
+    for (const event of ['pointerdown','keydown','hashchange','orientationchange','pagehide']) {
+      window.addEventListener(event, cancel);
+    }
+    reduced.addEventListener('change', cancel);
+  }
   const photos = document.querySelector('.photos');
-  if (photos) setupPhotos(photos);
+  if (photos) {
+    setupPhotos(photos);
+    setupJoinSnap(document.querySelector('.join-page .columns'));
+  }
+
+  const footer = document.querySelector('footer');
+  // Read the same copy as Join us → Other. The original links still work
+  // without JavaScript, on a modified click or if the page cannot be read.
+  function setupFooter() {
+    const contacts = footer.querySelector('.footer-grid');
+    const links = [...contacts.querySelectorAll('a[href^="join.html#"]')];
+    let current = contacts, origin, pending, finish, request = 0;
+    function makeNote(doc, link) {
+      const source = doc.querySelector(link.hash);
+      const other = links.find(item => item !== link);
+      const note = document.createElement('section');
+      note.className = 'container footer-note';
+      note.hidden = true;
+      note.id = 'footer-' + source.id;
+      note.setAttribute('aria-labelledby', note.id + '-title');
+      note.innerHTML = `
+        <div class="footer-heading">
+          <h2 tabindex="-1"></h2>
+          <button type="button" aria-label="Close and return to contact details"><span>Close</span></button>
+        </div>
+        <div class="footer-copy"></div>`;
+      const heading = note.querySelector('h2');
+      heading.id = note.id + '-title';
+      heading.textContent = source.querySelector('h2').textContent;
+      heading.after(other.cloneNode(true));
+      const copy = note.querySelector('.footer-copy');
+      for (const p of source.querySelectorAll('p')) copy.append(p.cloneNode(true));
+      for (const a of copy.querySelectorAll('a[href^="#"]')) a.href = 'join.html' + a.hash;
+      return [link.hash, note];
+    }
+    function prepare() {
+      if (!pending) pending = (async () => {
+        let doc = document;
+        if (!photos) {
+          const response = await fetch('join.html');
+          if (!response.ok) throw Error('Join us unavailable');
+          doc = new DOMParser().parseFromString(await response.text(), 'text/html');
+        }
+        const notes = new Map(links.map(link => makeNote(doc, link)));
+        footer.append(...notes.values());
+        return notes;
+      })().catch(() => { pending = null; return null; });
+      return pending;
+    }
+    if ('IntersectionObserver' in window) {
+      const preload = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) { preload.disconnect(); prepare(); }
+      }, {rootMargin:'360px'});
+      preload.observe(footer);
+    }
+
+    function swap(next) {
+      if (current === next) return;
+      finish?.();
+      const previous = current;
+      const before = footer.offsetHeight;
+      const animate = !reduced.matches && footer.animate && 'inert' in previous && CSS.supports('mask-position','0% 0%');
+      current = next;
+      footer.classList.toggle('showing-note', next !== contacts);
+      previous.inert = true;
+      previous.classList.add('footer-wiping');
+      next.hidden = false;
+      const after = footer.offsetHeight;
+      const target = next === contacts ? origin : next.querySelector('h2');
+      target.focus({preventScroll:true});
+      if (animate) {
+        next.classList.add('footer-wiping');
+        const wipe = [{maskPosition:'0% 0%'}, {maskPosition:'100% 0%'}];
+        const out = move(previous, wipe, {duration:300, easing:'ease-in-out', fill:'forwards'});
+        const enter = move(next, wipe, {direction:'reverse', duration:460, delay:285, easing:'ease-in-out'});
+        const shrink = after < before && move(footer, [{height:before+'px'}, {height:after+'px'}],
+          {duration:440, delay:200});
+        // Complete an interrupted swap before a second click or Escape.
+        finish = () => {
+          out.cancel();
+          enter.cancel();
+          if (shrink) shrink.cancel();
+          previous.hidden = true;
+          previous.inert = false;
+          previous.classList.remove('footer-wiping');
+          next.classList.remove('footer-wiping');
+          finish = null;
+        };
+        const done = finish;
+        enter.finished.then(done, () => { if (finish === done) done(); });
+      } else {
+        previous.hidden = true;
+        previous.inert = false;
+        previous.classList.remove('footer-wiping');
+      }
+      if (after >= before && footer.getBoundingClientRect().bottom > innerHeight) {
+        footer.scrollIntoView({block:after > innerHeight ? 'start' : 'nearest', behavior:animate ? 'smooth' : 'instant'});
+      }
+    }
+    footer.addEventListener('click', async event => {
+      if (event.target.closest('.footer-heading button')) { swap(contacts); return; }
+      const link = event.target.closest('a[href^="join.html#"]');
+      if (!link || !links.some(item => item.hash === link.hash) ||
+          event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const id = ++request;
+      const notes = await prepare();
+      if (id !== request) return;
+      if (!notes) { location.assign(link.href); return; }
+      if (current === contacts) origin = link;
+      swap(notes.get(link.hash));
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape' || document.querySelector('.viewer[open]') || !panel.hidden) return;
+      request++;
+      if (current !== contacts && (footer.contains(e.target) || footer.getBoundingClientRect().top < innerHeight)) {
+        swap(contacts);
+      }
+    });
+  }
+  if (footer) setupFooter();
 
   // Limit the visible quarter-circle by the nearest line of text, including wrapped links.
-  const footer = document.querySelector('footer');
   if (footer && window.ResizeObserver) {
     function fitOrbit() {
+      if (footer.classList.contains('showing-note')) return;
       const box = footer.getBoundingClientRect();
       const range = document.createRange();
       let radius = Math.min(168, box.height - 10);
-      for (const paragraph of footer.querySelectorAll('p')) {
+      for (const paragraph of footer.querySelectorAll('.footer-grid p')) {
         range.selectNodeContents(paragraph);
         for (const rect of range.getClientRects()) {
           if (!rect.width) continue;

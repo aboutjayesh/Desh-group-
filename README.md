@@ -12,6 +12,7 @@ GitHub Pages serves the root of the main branch. No build step is required. For 
 - Keep the shared navigation in sync across the homepage and five main pages. About us and the DESH logo both link to the homepage. The legacy files `about.html`, `teaching.html` and `gallery.html` redirect old bookmarks.
 - Update the laboratory and lecture courses in the `#courses` section of `join.html`. The group leader’s profile links to that section.
 - Group photos live at the top of `join.html`. Keep each photo, its original link and its caption together in a figure with a unique ID. The IDs are used by search and by links from other pages.
+- Edit privacy and credit information under `#other` in `join.html`. The footer reads those same paragraphs and links on every page. Keep the section IDs `privacy` and `credits` intact so direct links keep working.
 - Search in `script.js` reads the homepage introduction and the sections under `.story` on first use. Each searchable section needs a unique ID and an h2 heading. The slideshow is indexed one photo at a time.
 - `style.css` controls typography, spacing, colours and responsive layouts. `script.js` also handles the menu, highlight controls, touch gestures and legacy section links.
 
@@ -20,6 +21,8 @@ GitHub Pages serves the root of the main branch. No build step is required. For 
 [Jayesh’s portfolio](https://aboutjayesh.github.io/) inspired the letter sequence and the brief page transitions. The directional slide change draws on [Codrops’ motion reveal slideshow](https://tympanus.net/codrops/2018/07/26/motion-reveal-slideshow/). The animations use native browser features with no animation library.
 
 - Homepage highlights advance manually. Group photos on Join us advance every 5.5 seconds while visible. Use the arrows, left and right arrow keys, or swipe horizontally. Manual browsing pauses the slideshow until you press play.
+- The full-width photo strip fits one to three images. When a downward scroll ends near the Join us menu, the menu and text settle into place together. Scrolling again interrupts the movement.
+- Privacy and Image credits open in the yellow footer. Use Close or Escape to bring the contact details back. The links lead to the Join us sections when scripting is unavailable.
 - Select a photo on Join us or a figure on Research to open the viewer. Use Escape to close it. The original file link remains available.
 - The device’s reduced motion preference disables the animated transitions. Browsers without cross-document view transitions use ordinary page navigation.
 - When replacing an image, update its HTML width and height in the same proportions to reserve space before loading. Update the stylesheet and script version query in the HTML when releasing changes to those files.
