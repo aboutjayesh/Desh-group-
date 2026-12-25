@@ -50,7 +50,7 @@ header :focus-visible,.highlights :focus-visible {outline:2px solid white;outlin
 .skip:focus {position:fixed;top:5px;left:5px;z-index:40;background:white;padding:12px}
 header a,.highlights a,.feature,.side a {text-decoration:none}
 header ul {padding:0;list-style:none}
-.nameplate {background:var(--charcoal);position:relative;isolation:isolate;color:#fff}
+.nameplate {background:var(--charcoal);position:relative;isolation:isolate;overflow:clip;color:#fff}
 .nameplate::before {
   content:"";position:absolute;inset:0;z-index:-1;
   background:url("assets/img/masthead.webp") center 51% / cover;
@@ -60,9 +60,17 @@ header ul {padding:0;list-style:none}
   display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;
   min-height:125px;padding-block:12px;align-items:center;align-content:center;
 }
+.mast::before,.mast-logo {
+  grid-area:1/1/3/2;justify-self:start;width:min(100%,420px);aspect-ratio:4.88;
+}
+/* Centre the fade on the white letters and keep it beneath the wafer photograph. */
+.mast::before {
+  content:"";pointer-events:none;z-index:-2;
+  transform:translate(-29.4%,calc(4mm - 4%)) scaleY(1.8);
+  background:radial-gradient(ellipse 46% 50%,#000e 18%,#000a 46%,#0002 80%,transparent);
+}
 .mast-logo {
-  grid-area:1/1/3/2;justify-self:start;width:min(100%,420px);
-  display:flex;align-items:center;aspect-ratio:4.88;overflow:hidden;
+  display:flex;align-items:center;overflow:hidden;
   /* Let the wafer texture show through the black canvas of the logo. */
   transform:translateY(4mm);mix-blend-mode:lighten;
 }
@@ -336,7 +344,7 @@ body:has(.join-intro) {overflow-anchor:none}
 }
 @media (max-width:767px) {
   .mast {min-height:0;gap:24px 20px;padding-block:16px}
-  .mast-logo {grid-row:1;width:min(100%,336px)}
+  .mast::before,.mast-logo {grid-row:1;width:min(100%,336px)}
   /* Leave 8px below the separate row of links. */
   .institute,.utilities {top:8px}
   .institute {align-self:center;max-width:10.5em;text-wrap:balance;font-size:clamp(14px,2.5vw,17px)}
