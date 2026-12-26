@@ -439,8 +439,7 @@
     ).forEach(el => reveals.observe(el));
   }
 
-  // Use the same image and crop as the page. The lens never handles clicks,
-  // so the wafer link and the original figure viewer work as usual.
+  // Magnify research figures without intercepting clicks on the viewer links.
   function setupLens(images) {
     const fine = matchMedia('(hover:hover) and (pointer:fine)');
     const lens = document.createElement('span');
@@ -460,22 +459,20 @@
       frame = null;
       const {target, clientX, clientY} = point;
       const rect = target.getBoundingClientRect();
-      const stage = target.closest('.stage');
-      const bounds = stage ? stage.getBoundingClientRect() : rect;
       const zoom = 1.8;
       if (!lens.isConnected) {
         const crop = getComputedStyle(target);
         detail.src = target.currentSrc;
         detail.style.objectFit = crop.objectFit;
         detail.style.objectPosition = crop.objectPosition;
-        lens.style.maxWidth = Math.floor(Math.min(bounds.width, bounds.height) - 8) + 'px';
+        lens.style.maxWidth = Math.floor(Math.min(rect.width, rect.height) - 8) + 'px';
         document.body.append(lens);
         inset = lens.offsetWidth / 2 + 4;
       }
       // Keep the rim inside the picture. Compensate for the offset so the
       // magnified point under the mouse stays aligned right up to an edge.
-      const x = clamp(clientX, bounds.left + inset, bounds.right - inset);
-      const y = clamp(clientY, bounds.top + inset, bounds.bottom - inset);
+      const x = clamp(clientX, rect.left + inset, rect.right - inset);
+      const y = clamp(clientY, rect.top + inset, rect.bottom - inset);
       const dx = (rect.left - clientX) * zoom + clientX - x;
       const dy = (rect.top - clientY) * zoom + clientY - y;
       detail.style.width = rect.width * zoom + 'px';
@@ -496,7 +493,7 @@
     document.addEventListener('keydown', hide);
     reduced.addEventListener('change', hide);
   }
-  const inspectable = document.querySelectorAll('.silicon .stage img, .research-page figure a img');
+  const inspectable = document.querySelectorAll('.research-page figure a img');
   if (inspectable.length) setupLens(inspectable);
 
   function swipe(area, act) {
