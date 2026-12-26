@@ -153,6 +153,44 @@
     }
   }
 
+  // Follow the reading position on Research, Publications and News. People
+  // and Join us already track the user's explicit choice of a group or photo.
+  if (!directory && !joinPage) {
+    const chapters = [...document.querySelectorAll('.side a[href^="#"]')].map(link => ({
+      link, section:document.getElementById(link.hash.slice(1))
+    })).filter(item => item.section);
+    if (chapters.length) {
+      let current, frame;
+      function markChapter() {
+        frame = null;
+        const line = Math.min(innerHeight * .2, 120);
+        let next = chapters[0];
+        for (const item of chapters) {
+          if (item.section.getBoundingClientRect().top > line) break;
+          next = item;
+        }
+        // The last few links can share the same scroll position. Honour
+        // the selected heading when it is still visible at the end.
+        if (scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+          const target = document.querySelector(':target')?.closest('.story > section');
+          const selected = chapters.find(item => item.section === target);
+          if (selected && target.getBoundingClientRect().top >= 0) next = selected;
+          else if (scrollY > 0) next = chapters[chapters.length - 1];
+        }
+        if (next === current) return;
+        current?.link.removeAttribute('aria-current');
+        next.link.setAttribute('aria-current', 'location');
+        current = next;
+      }
+      const schedule = () => { frame ??= requestAnimationFrame(markChapter); };
+      window.addEventListener('scroll', schedule, {passive:true});
+      window.addEventListener('resize', schedule);
+      window.addEventListener('pageshow', schedule);
+      window.addEventListener('hashchange', schedule);
+      markChapter();
+    }
+  }
+
   // Index the actual page content on demand. No visitor queries leave the site.
   let index;
   const tidy = s => s.replace(/\s+/g, ' ').trim();
@@ -221,7 +259,7 @@
   const settle = 'cubic-bezier(.22,1,.36,1)';
   const running = new Set();
   function move(element, frames, options) {
-    if (reduced.matches || !element.animate) return;
+    if (reduced.matches || !element?.animate) return;
     const animation = element.animate(frames, {easing:settle, fill:'backwards', ...options});
     running.add(animation);
     const clear = () => running.delete(animation);
@@ -232,25 +270,99 @@
     if (e.matches) for (const animation of running) animation.cancel();
   });
 
-  // Reveal once, staggering only items that enter the viewport together.
+  function revealImage(image, delay) {
+    move(image, [
+      {opacity:.58,clipPath:'inset(0 0 16% 0)'},
+      {opacity:1,clipPath:'inset(0)'}
+    ], {delay,duration:600});
+  }
+
+  // Group visible cards together. Below the fold, bring in each heading
+  // and its opening text as one sequence, without delaying anchor targets.
   if (!reduced.matches && 'IntersectionObserver' in window) {
     const reveals = new IntersectionObserver(entries => {
       let order = 0;
-      for (const {target, isIntersecting} of entries) {
+      for (const {target, isIntersecting, boundingClientRect} of entries) {
         if (!isIntersecting) continue;
         reveals.unobserve(target);
-        if (target.matches(':target, :focus-within') || target.closest(':target')) continue;
+        if (target.matches(':focus-within') || target.closest(':target') || boundingClientRect.top < 0) continue;
         const card = target.matches('.feature');
-        move(target, [
-          {opacity:0, transform:'translateY(' + (card ? 26 : 14) + 'px)'},
+        const figure = target.matches('figure');
+        const delay = Math.min(order++, 3) * 55;
+        if (figure) revealImage(target.querySelector('img'), delay);
+        const item = figure ? target.querySelector('figcaption') : target;
+        if (!item) continue;
+        move(item, [
+          {opacity:.35, transform:'translateY(' + (card ? 20 : 10) + 'px)'},
           {opacity:1, transform:'none'}
-        ], {delay:Math.min(order++, 3) * 70, duration:card ? 760 : 560});
+        ], {delay:delay + (figure ? 90 : 0), duration:card ? 620 : 440});
       }
-    }, {rootMargin:'0px 0px -12px'});
+    }, {rootMargin:'0px 0px 12px'});
     document.querySelectorAll(
-      '.feature, .introduction, .member, .papers li, .story figure:not(.photo-track figure), .story section + section > h2, .story table'
+      '.feature, .introduction p, .member:not(.roster .member), .papers li, .story figure, ' +
+      '.story section + section > h2, .story section + section > h2 + p'
     ).forEach(el => reveals.observe(el));
   }
+
+  // Use the same image and crop as the page. The lens never handles clicks,
+  // so the wafer link and the original figure viewer work as usual.
+  function setupLens(images) {
+    const fine = matchMedia('(hover:hover) and (pointer:fine)');
+    const lens = document.createElement('span');
+    lens.className = 'inspection-lens';
+    lens.setAttribute('aria-hidden', 'true');
+    const detail = new Image();
+    detail.alt = '';
+    lens.append(detail);
+    let frame, point, inset;
+    function hide() {
+      if (frame != null) cancelAnimationFrame(frame);
+      frame = null;
+      if (lens.isConnected) lens.remove();
+    }
+    const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
+    function draw() {
+      frame = null;
+      const {target, clientX, clientY} = point;
+      const rect = target.getBoundingClientRect();
+      const stage = target.closest('.stage');
+      const bounds = stage ? stage.getBoundingClientRect() : rect;
+      const zoom = 1.8;
+      if (!lens.isConnected) {
+        const crop = getComputedStyle(target);
+        detail.src = target.currentSrc;
+        detail.style.objectFit = crop.objectFit;
+        detail.style.objectPosition = crop.objectPosition;
+        lens.style.maxWidth = Math.floor(Math.min(bounds.width, bounds.height) - 8) + 'px';
+        document.body.append(lens);
+        inset = lens.offsetWidth / 2 + 4;
+      }
+      // Keep the rim inside the picture. Compensate for the offset so the
+      // magnified point under the mouse stays aligned right up to an edge.
+      const x = clamp(clientX, bounds.left + inset, bounds.right - inset);
+      const y = clamp(clientY, bounds.top + inset, bounds.bottom - inset);
+      const dx = (rect.left - clientX) * zoom + clientX - x;
+      const dy = (rect.top - clientY) * zoom + clientY - y;
+      detail.style.width = rect.width * zoom + 'px';
+      detail.style.height = rect.height * zoom + 'px';
+      lens.style.transform = `translate(${x}px,${y}px)`;
+      detail.style.transform = `translate(${dx}px,${dy}px)`;
+    }
+    for (const image of images) {
+      image.addEventListener('pointermove', e => {
+        if (e.pointerType !== 'mouse' || e.buttons || !fine.matches || reduced.matches || !image.naturalWidth) return;
+        point = e;
+        frame ??= requestAnimationFrame(draw);
+      });
+      image.addEventListener('pointerleave', hide);
+      image.addEventListener('pointerdown', hide);
+    }
+    for (const event of ['scroll','resize','blur','pagehide']) window.addEventListener(event, hide, {passive:true});
+    document.addEventListener('keydown', hide);
+    reduced.addEventListener('change', hide);
+  }
+  const inspectable = document.querySelectorAll('.silicon .stage img, .research-page figure a img');
+  if (inspectable.length) setupLens(inspectable);
 
   function swipe(area, act) {
     let start;
@@ -425,6 +537,12 @@
     controls.hidden = false;
     controls.style.setProperty('--total', total);
     show(Math.max(0, linkedPhoto()));
+    // Leave the track free for an immediate swipe.
+    if (!location.hash) {
+      for (let slot = 0; slot < slots; slot++) {
+        revealImage(cards[slot].querySelector('img'), slot * 75);
+      }
+    }
     pause(paused);
     window.addEventListener('hashchange', followPhoto);
     // Selecting the same search result after the strip has moved won't fire hashchange.
