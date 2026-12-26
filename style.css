@@ -697,3 +697,162 @@ html:has(.viewer[open]) {overflow:hidden;scroll-behavior:auto}
   .expandable summary::after {transition:transform .23s var(--settle)}
   .people-group details[open] .roster,.course-panel details[open] .course-list {animation:.32s var(--settle) rise}
 }
+
+/* Compact Android phones only. The marker is set by script.js, also on rotation. */
+.android-phone {
+  --mast-height:clamp(80px,22vw,96px);
+  --nav-row-height:max(52px,3.25rem);
+  --gutter:clamp(16px,5vw,24px);
+  scroll-padding-top:var(--nav-row-height);
+  -webkit-tap-highlight-color:rgb(201 177 44/.22);
+}
+.android-phone :is(button,summary,.side a,.navigation a) {touch-action:manipulation}
+.android-phone :is(button,summary,.side a,.navigation a,.profile-bio a) {min-height:48px;min-width:48px}
+.android-phone .mast {
+  grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr;
+  height:var(--mast-height);min-height:0;padding-block:0;gap:12px;align-items:center;
+}
+.android-phone .mast .mast-logo,.android-phone .mast::before {
+  grid-area:1/1;justify-self:start;width:min(100%,349px);
+}
+.android-phone .mast::before {transform:translate(-29.4%,0) scaleY(1.8)}
+.android-phone .mast-logo {transform:none;min-height:48px}
+.android-phone .institute {
+  grid-area:1/2;align-self:center;display:flex;align-items:center;min-height:48px;
+  font-size:clamp(.8125rem,3.5vw,1rem);margin:0;top:0;
+}
+.android-phone .institute-full {display:none}
+.android-phone .institute-short {display:block;white-space:nowrap}
+.android-phone body > header:not(.nameplate) {
+  position:sticky;top:calc(-1 * var(--mast-height));z-index:6;
+}
+.android-phone:has(.join-intro) {scroll-padding-top:0}
+.android-phone .navigation > .container {
+  display:flex;justify-content:space-between;align-items:center;padding-inline:calc(var(--gutter) - 8px);
+  min-height:var(--nav-row-height);
+}
+.android-phone .mobile-nav,.android-phone .find {
+  display:inline-flex;align-items:center;gap:10px;width:auto;padding-inline:8px;
+  font-size:.875rem;line-height:1.2;letter-spacing:.05em;
+}
+.android-phone .mobile-nav span {
+  width:20px;height:2px;transform:none;border:0;background:currentColor;
+  box-shadow:0 -6px,0 6px;
+}
+.android-phone .find {color:var(--gold);position:relative}
+.android-phone .find::before,.android-phone .find::after {content:"";display:block}
+.android-phone .find::before {width:13px;height:13px;border:2px solid;border-radius:50%;margin:0 2px 3px 0}
+.android-phone .find::after {position:absolute;left:21px;top:calc(50% + 4px);width:8px;height:2px;transform:rotate(45deg);background:currentColor}
+.android-phone .navigation :is(a,button):active {background-color:rgb(255 255 255/.14)}
+.android-phone :is(.side a,summary,.feature,.photo-controls button):active {background-color:rgb(213 201 126/.34)}
+
+/* Modal surfaces scroll independently and preserve the reader's position. */
+.android-phone:has(:is(.phone-drawer,.phone-search)[open]) {overflow:hidden;overscroll-behavior:none}
+.android-phone :is(.phone-drawer,.phone-search) {
+  position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;max-width:none;height:100vh;
+  height:100dvh;max-height:none;overflow:hidden;overscroll-behavior:contain;
+}
+.android-phone :is(.phone-drawer,.phone-search)::backdrop {background:rgb(10 9 10/.54)}
+.android-phone .phone-drawer {background:transparent;color:white}
+.android-phone .drawer-track {
+  display:grid;grid-template-columns:min(86vw,22rem) 100%;height:100%;grid-template-rows:minmax(0,1fr);
+  overflow-x:auto;overscroll-behavior:none;scrollbar-width:none;scroll-snap-type:x mandatory;
+}
+.android-phone .drawer-track::after {content:"";scroll-snap-align:end}
+.android-phone .drawer-sheet {
+  display:flex;flex-direction:column;scroll-snap-align:start;background:var(--charcoal);
+  padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.android-phone .drawer-title {
+  display:flex;justify-content:space-between;align-items:center;min-height:64px;flex:none;
+  padding:4px 8px 4px 20px;background:var(--black);color:var(--gold);font-size:1.375rem;font-weight:550;
+}
+.android-phone .drawer-title button,.android-phone #search-panel .dismiss {width:48px;height:48px;font:300 2rem/1 Jost,sans-serif}
+.android-phone .drawer-links {overflow-y:auto;overscroll-behavior-y:contain}
+.android-phone #menu.open {animation:none}
+.android-phone #menu>li {align-items:center;background:transparent;border-color:#454447}
+.android-phone #menu>li>a {min-height:56px;padding-inline:20px 8px;letter-spacing:.04em;font-size:.9375rem}
+.android-phone #menu>li:has([aria-current]) {background:#383639;color:var(--gold)}
+.android-phone #menu>li::after {display:none}
+.android-phone .nav-marker {inset:0 auto auto 0;width:4px;height:56px;background:var(--gold)}
+.android-phone .disclose {border-left:1px solid #555357;height:48px;margin-left:8px}
+.android-phone .disclose::before {width:9px;height:9px}
+.android-phone .submenu {background:#454447;color:white;border:0;min-width:0}
+.android-phone .submenu a {display:flex;align-items:center;padding:10px 18px 10px 32px}
+.android-phone .utilities {display:block;top:0;width:100%;margin:0;border-top:1px solid #555357}
+.android-phone .utilities a {display:flex;align-items:center;padding-inline:20px;font-size:.875rem}
+.android-phone .utilities a::after {content:"↗︎";font-size:1rem;margin-left:8px}
+
+/* Keep the search field and the close control above the on-screen keyboard. */
+.android-phone .phone-search {background:white;color:var(--charcoal)}
+.android-phone .phone-search[open] {display:flex;flex-direction:column}
+.android-phone .phone-search h2 {font-weight:500;font-size:1.5rem;line-height:1.25;padding:16px 72px 16px var(--gutter)}
+.android-phone #search-panel {
+  flex:1;min-height:0;display:flex;flex-direction:column;animation:none;background:none;padding:0 0 env(safe-area-inset-bottom);
+}
+.android-phone #search-panel .container {display:flex;flex-direction:column;min-height:0;flex:1}
+.android-phone #search-panel .dismiss {position:absolute;right:8px;top:7px}
+.android-phone #search-panel form {gap:8px}
+.android-phone #search-panel input {min-height:48px;border-radius:0;border:1px solid var(--gray);font-size:1rem}
+.android-phone #search-panel [type=submit] {padding-inline:14px}
+.android-phone #search-panel :is(button,a):active {background:var(--gold);color:var(--charcoal)}
+.android-phone #matches {color:var(--gray);font-size:.9375rem}
+.android-phone #results {max-height:none;min-height:0;overscroll-behavior:contain}
+.android-phone #results a {min-height:48px;padding:15px 0;border-color:var(--panel)}
+.android-phone #results strong {color:var(--link);font-size:1.0625rem;font-weight:550;line-height:1.3}
+.android-phone #results span {margin-top:4px}
+
+/* Keep the index ahead of the article, including on a rotated phone. */
+.android-phone main.inner-page {padding-top:8px;padding-bottom:40px}
+.android-phone main.inner-page .columns {display:block}
+.android-phone .phone-index {display:grid;align-items:start;margin-bottom:12px}
+.android-phone .phone-index > * {grid-area:1/1}
+.android-phone .phone-index .crumbs {justify-self:start;position:relative;font-size:0;margin:0}
+.android-phone .phone-index .crumbs span {display:none}
+.android-phone .phone-index .crumbs a,.android-phone .phone-index summary {
+  display:flex;min-height:48px;align-items:center;gap:10px;font-size:1rem;line-height:1.25;color:var(--link);
+}
+.android-phone .phone-index .crumbs a {text-decoration:none}
+.android-phone .phone-index summary {list-style:none;width:fit-content;margin-left:auto;cursor:pointer;padding-right:4px}
+.android-phone .phone-index summary::-webkit-details-marker {display:none}
+.android-phone .phone-index .crumbs a::before,.android-phone .phone-index summary::after {
+  content:"";width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(135deg);
+}
+.android-phone .phone-index summary::after {transform:translateY(-2px) rotate(45deg)}
+.android-phone .phone-index details[open] summary::after {transform:translateY(2px) rotate(225deg)}
+.android-phone .phone-index .side {position:static;margin-bottom:12px}
+.android-phone .phone-index .side strong {display:none}
+.android-phone .side a {display:flex;align-items:center;line-height:1.35;padding:12px 16px}
+.android-phone .story {line-height:1.55;overflow-wrap:anywhere}
+.android-phone .story :is(h1,h2,h3),.android-phone .caption span {text-wrap:balance}
+.android-phone .story h1 {margin-bottom:16px}
+.android-phone .story h2 {font-size:1.5rem}
+.android-phone .story .expandable summary h2 {font-size:1.3125rem}
+.android-phone .expandable summary {padding-block:16px}
+.android-phone :is(.profile-bio a,.footer-grid a,.footer-heading a) {display:inline-flex;align-items:center;min-height:48px}
+.android-phone .profile-bio a {display:flex;gap:4px}
+.android-phone .papers li {margin-bottom:22px}
+.android-phone .papers li::marker {color:#70672e;font-weight:550}
+.android-phone .papers span {font-size:1rem;line-height:1.45;margin-top:7px}
+.android-phone .footer-heading button {min-width:48px;justify-content:center}
+.android-phone .footer-heading {gap:10px}
+.android-phone .footer-grid {gap:12px}
+.android-phone .footer-grid a {max-width:100%}
+.android-phone :is(.photo-controls,.viewer .legend) {gap:8px}
+.android-phone .photo-position {margin-inline:4px}
+.android-phone :is(.photo-controls,.slide-controls,.viewer) button {width:48px;height:48px}
+.android-phone .viewer .toolbar a {display:flex;align-items:center;min-height:48px}
+.android-phone .viewer[open] {height:100dvh}
+.android-phone .caption {padding-block:16px}
+.android-phone :is(.highlights,.viewer img) {touch-action:pan-y pinch-zoom}
+@media (max-height:480px) and (orientation:landscape) {
+  .android-phone {--mast-height:74px}
+  .android-phone .mast .mast-logo,.android-phone .mast::before {width:min(100%,305px)}
+}
+@keyframes phone-drawer-in {from {transform:translateX(-100%)}}
+@media (prefers-reduced-motion:no-preference) {
+  .android-phone .phone-drawer[open] .drawer-sheet {animation:260ms var(--settle) phone-drawer-in}
+  .android-phone .phone-drawer[open]::backdrop {animation:200ms ease-out fade-in}
+  .android-phone .phone-search[open],.android-phone .phone-index details[open] .side {animation:220ms var(--settle) rise}
+  .android-phone .phone-index summary::after {transition:transform .22s var(--settle)}
+}

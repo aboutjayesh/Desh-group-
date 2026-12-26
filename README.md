@@ -20,6 +20,8 @@ GitHub Pages serves the root of the main branch. No build step is required. For 
 
 [Jayesh’s portfolio](https://aboutjayesh.github.io/) inspired the brief page transitions. The directional slide change draws on [Codrops’ motion reveal slideshow](https://tympanus.net/codrops/2018/07/26/motion-reveal-slideshow/). The animations use native browser features with no animation library.
 
+- Compact Android phones get a swipe-to-close menu, full-screen search and larger tap targets. The EE Department link moves into the menu. On long articles the section links move into “On this page” above the article. Edit the original links in each page to update both layouts.
+- To check the phone layout, emulate a touch-enabled Android phone in Chrome DevTools and reload. Both the Android mobile browser signal and a compact viewport are required. Resizing a desktop window alone keeps the standard layout.
 - The gold underline follows the active desktop tab. When adding a page, keep the `nav-marker` span next to the link marked `aria-current="page"`. The side menus on Research, Publications and News follow the section in view using the existing fragment links.
 - Move the mouse over the homepage wafer or a research figure for a 1.8× magnified view. Escape or scrolling dismisses the lens. Touch devices and visitors who prefer reduced motion retain the usual image links and viewer.
 - Homepage highlights advance manually. Group photos on Join us advance every 5.5 seconds while visible. Use the arrows, left and right arrow keys, or swipe horizontally. Manual browsing pauses the slideshow until you press play.

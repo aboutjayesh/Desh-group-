@@ -1,7 +1,23 @@
 (() => {
   'use strict';
 
+  // Keep the standard responsive layout for tablets, desktop mode, iOS
+  // and browsers that don't identify themselves as Android phones.
+  const hints = navigator.userAgentData;
+  const isPhone = hints?.platform ? hints.platform === 'Android' && hints.mobile
+    : /\bAndroid\b/i.test(navigator.userAgent) && /\bMobile\b/i.test(navigator.userAgent);
+  const compact = matchMedia('(max-width:599px), (max-width:1023px) and (max-height:599px)');
+  const phoneCapable = isPhone && navigator.maxTouchPoints > 0 && !!window.HTMLDialogElement?.prototype.showModal;
+  let phoneUI;
   const menu = document.querySelector('#menu');
+  if (!menu) {
+    if (phoneCapable) {
+      const sync = () => document.documentElement.classList.toggle('android-phone', compact.matches);
+      compact.addEventListener('change', sync);
+      sync();
+    }
+    return;
+  }
   const mobile = document.querySelector('.mobile-nav');
   const narrow = matchMedia('(max-width: 1023px)');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -22,6 +38,7 @@
     menu.classList.toggle('open', open);
     mobile.setAttribute('aria-expanded', open);
     if (!open) showSection(null);
+    phoneUI?.toggleMenu(open);
   }
   mobile.addEventListener('click', () => showMenu(!menu.classList.contains('open')));
   narrow.addEventListener('change', () => showMenu(false));
@@ -39,6 +56,9 @@
       if (!item.querySelector('.submenu:focus-within') && item.classList.contains('expanded')) showSection(null);
     });
     item.addEventListener('focusout', e => {
+      // In the drawer, collapsing a row before the next tap lands moves
+      // the intended button. Let the click or drawer dismissal close it.
+      if (phoneUI) return;
       if (!item.contains(e.relatedTarget) && item.classList.contains('expanded')) showSection(null);
     });
     button.addEventListener('click', e => {
@@ -60,6 +80,7 @@
   function showSearch(open) {
     panel.hidden = !open;
     searchButton.setAttribute('aria-expanded', open);
+    phoneUI?.toggleSearch(open);
     if (open) {
       showMenu(false);
       query.focus();
@@ -69,11 +90,125 @@
   panel.querySelector('.dismiss').addEventListener('click', () => showSearch(false));
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
+    if (phoneUI && (menu.classList.contains('open') || !panel.hidden)) return;
     const open = triggers.find(b => b.parentElement.classList.contains('expanded'));
     if (open) { showSection(null); open.focus(); }
     else if (menu.classList.contains('open')) { showMenu(false); mobile.focus(); }
     else if (!panel.hidden) showSearch(false);
   });
+
+  // Use the original links and search form so every page keeps a single
+  // source for navigation, search indexing and section selection.
+  function mountPhone() {
+    const bar = mobile.parentElement;
+    const utilities = searchButton.parentElement;
+    const drawer = document.createElement('dialog');
+    drawer.className = 'phone-drawer';
+    drawer.id = 'phone-menu';
+    drawer.setAttribute('aria-label', 'Main menu');
+    drawer.innerHTML = `
+      <div class="drawer-track">
+        <div class="drawer-sheet">
+          <div class="drawer-title">Menu
+            <button type="button" autofocus aria-label="Close menu">×</button>
+          </div>
+          <div class="drawer-links"></div>
+        </div>
+      </div>`;
+    const track = drawer.querySelector('.drawer-track');
+    const links = drawer.querySelector('.drawer-links');
+    bar.append(searchButton, drawer);
+    links.append(menu, utilities);
+    mobile.setAttribute('aria-controls', drawer.id);
+    mobile.setAttribute('aria-haspopup','dialog');
+    drawer.querySelector('button').addEventListener('click', () => showMenu(false));
+    drawer.addEventListener('click', e => { if (e.target === track) showMenu(false); });
+    drawer.addEventListener('cancel', e => { e.preventDefault(); showMenu(false); });
+    // Native scroll snap handles a left swipe, including a partial swipe back.
+    track.addEventListener('scroll', () => {
+      if (drawer.open && track.scrollLeft >= track.firstElementChild.offsetWidth - 1) showMenu(false);
+    });
+
+    const searchDialog = document.createElement('dialog');
+    searchDialog.className = 'phone-search';
+    searchDialog.id = 'phone-search';
+    searchDialog.setAttribute('aria-labelledby','phone-search-title');
+    searchDialog.innerHTML = '<h2 id="phone-search-title">Search DESH</h2>';
+    panel.before(searchDialog);
+    searchDialog.append(panel);
+    searchButton.setAttribute('aria-controls',searchDialog.id);
+    searchButton.setAttribute('aria-haspopup','dialog');
+    query.setAttribute('enterkeyhint','search');
+    query.setAttribute('autofocus','');
+    const hint = query.placeholder;
+    query.placeholder = 'People, research, papers…';
+    searchDialog.addEventListener('cancel', e => { e.preventDefault(); showSearch(false); });
+    const viewport = window.visualViewport;
+    function sizeSearch() {
+      if (searchDialog.open && viewport) searchDialog.style.height = viewport.height + 'px';
+    }
+    viewport?.addEventListener('resize', sizeSearch);
+
+    // Turn the end-of-article index into a compact jump list at the top.
+    const side = document.querySelector('main.inner-page .side');
+    const crumbs = document.querySelector('.crumbs');
+    const jump = document.createElement('details');
+    const row = document.createElement('div');
+    if (side) {
+      row.className = 'phone-index';
+      jump.innerHTML = '<summary>On this page</summary>';
+      crumbs.before(row);
+      row.append(crumbs,jump);
+      jump.append(side);
+      jump.addEventListener('click', e => {
+        if (e.target.closest('a')) jump.open = false;
+      });
+    }
+    return {
+      toggleMenu(open) {
+        if (open) {
+          drawer.showModal();
+          track.scrollLeft = links.scrollTop = 0;
+        } else if (drawer.open) drawer.close();
+      },
+      toggleSearch(open) {
+        if (open) {
+          searchDialog.showModal();
+          sizeSearch();
+        } else searchDialog.close();
+      },
+      restore() {
+        viewport?.removeEventListener('resize', sizeSearch);
+        bar.append(menu);
+        document.querySelector('.mast').append(utilities);
+        utilities.prepend(searchButton);
+        drawer.remove();
+        searchDialog.replaceWith(panel);
+        mobile.setAttribute('aria-controls',menu.id);
+        searchButton.setAttribute('aria-controls',panel.id);
+        mobile.removeAttribute('aria-haspopup');
+        searchButton.removeAttribute('aria-haspopup');
+        query.removeAttribute('enterkeyhint');
+        query.removeAttribute('autofocus');
+        query.placeholder = hint;
+        if (side) {
+          document.querySelector('.columns').prepend(side);
+          row.replaceWith(crumbs);
+        }
+      }
+    };
+  }
+  if (phoneCapable) {
+    const sync = () => {
+      if (!panel.hidden) showSearch(false);
+      showMenu(false);
+      phoneUI?.restore();
+      document.documentElement.classList.toggle('android-phone', compact.matches);
+      phoneUI = compact.matches ? mountPhone() : null;
+    };
+    compact.addEventListener('change', sync);
+    sync();
+  }
 
   // Count the current profiles only. The static HTML also supplies a no-script summary.
   const directory = document.querySelector('.people-directory');
