@@ -247,8 +247,8 @@
     // Open the requested panel before the browser measures the anchor position.
     function followLocation() {
       const hash = targetFor(location.hash);
-      if (joinPage && hash === '#courses') {
-        location.replace('people.html#courses');
+      if (hash === '#courses') {
+        location.replace('teaching.html');
         return;
       }
       if (joinPage && ['#privacy', '#credits', '#other'].includes(hash)) {
@@ -288,7 +288,7 @@
     }
   }
 
-  // Follow the reading position on Research, Publications and News. People
+  // Follow the reading position on pages with a section index. People
   // and Join us already track the user's explicit choice of a group or photo.
   if (!directory && !joinPage) {
     const chapters = [...document.querySelectorAll('.side a[href^="#"]')].map(link => ({
@@ -338,11 +338,11 @@
       if (!response.ok) throw Error('Page unavailable');
       const doc = new DOMParser().parseFromString(await response.text(), 'text/html');
       const title = link.href === home.href ? link.textContent : doc.querySelector('h1').textContent;
-      const entries = doc.querySelectorAll('.introduction, .story section:not(.photos), .photo-track figure');
+      // Index each group photo on Social life, skipping the repeat on Join us.
+      const entries = doc.querySelectorAll('.introduction, .story section');
       return Array.from(entries, section => {
         const owner = section.closest('section');
         const heading = owner.querySelector('h2,h3').textContent;
-        // Nested sections such as the course list have their own search result.
         const text = tidy([...section.querySelectorAll('h3,h4,p,li,figcaption,tr')]
           .filter(el => el.closest('section') === owner)
           .map(el => el.tagName === 'TR' ? [...el.cells].map(c => c.textContent).join(' ') : el.textContent)
@@ -546,7 +546,8 @@
       image.src = link.href;
       dialog.querySelector('a').href = link.href;
       dialog.querySelector('.count').textContent = (current+1) + ' / ' + links.length;
-      dialog.querySelector('p').textContent = link.closest('figure').querySelector('figcaption')?.textContent || image.alt;
+      const caption = link.closest('figure').querySelector('figcaption');
+      dialog.querySelector('p').textContent = caption?.querySelector(':scope > .photo-description')?.textContent || caption?.textContent || image.alt;
     }
     function atThumbnail() {
       const from = links[origin].querySelector('img').getBoundingClientRect();
@@ -972,7 +973,8 @@
   const highlights = document.querySelector('.highlights');
   if (!highlights) return;
   const previous = {about:'#group',people:'people.html',research:'research.html',publications:'publications.html',
-    teaching:'people.html#courses',news:'news.html',join:'join.html',contact:'join.html#enquiries'};
+    teaching:'teaching.html',news:'news.html',gallery:'gallery.html','social-life':'gallery.html',
+    join:'join.html',contact:'join.html#enquiries'};
   function followLegacyLink() {
     const oldKey = location.hash.slice(1);
     if (Object.hasOwn(previous,oldKey)) location.replace(previous[oldKey]);

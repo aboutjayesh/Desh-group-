@@ -27,10 +27,10 @@ body {
 /* Match Jayesh's portfolio paper, with the grain behind text and figures. */
 @media screen and (forced-colors:none) {
   body {isolation:isolate}
-  :where(.feature,.side li,.research-page .story > section,.course-panel details[open],footer) {
+  :where(.feature,.side li,.research-page .story > section,footer) {
     position:relative;isolation:isolate;
   }
-  :where(body,.feature,.side li,.research-page .story > section,.course-panel details[open],footer)::before {
+  :where(body,.feature,.side li,.research-page .story > section,footer)::before {
     content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
     background:url("assets/img/paper-grain.png") repeat;opacity:.35;
   }
@@ -277,6 +277,50 @@ footer.showing-note::after,footer.showing-note .phone-orbit {opacity:0}
 .story :is(th,td) {padding:12px;vertical-align:top;border-bottom:1px solid #cacaca}
 .story th {background:#454649;color:white}
 .story tr:nth-child(even) {background:#ebecec}
+
+/* Align both course tables. Stack the semester below the course on narrow screens. */
+.teaching-page .story {container-type:inline-size}
+.teaching-page table {table-layout:fixed}
+.teaching-page th:first-child {width:6em}
+.teaching-page th:last-child {width:33%}
+@container (width < 34rem) {
+  .teaching-page table,.teaching-page tbody {display:block}
+  .teaching-page thead {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+  .teaching-page tbody tr {
+    display:grid;grid-template-columns:4.4em 1fr;gap:2px 6px;
+    padding:10px 8px;border-top:1px solid var(--panel);line-height:1.35;
+  }
+  .teaching-page tbody tr:last-child {border-bottom:1px solid var(--panel)}
+  .teaching-page .story td {border:0;padding:0}
+  .teaching-page td:first-child {grid-row:span 2;font-weight:550}
+  .teaching-page td:last-child {grid-column:2;color:var(--gray);font-size:1rem}
+}
+
+/* The portrait sits alongside the group photograph and two smaller snapshots. */
+.album {display:grid;gap:28px 24px;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.5fr)}
+.story .album section,.story .album figure {margin:0;padding:0;border:0}
+.album #graduates {grid-column:span 2}
+.album #edtm {grid-row:span 2}
+.story .album img {width:100%;max-height:none;aspect-ratio:4/3;object-fit:cover}
+.story .album figcaption {margin-top:12px;text-align:left;font-size:1.0625rem}
+.story .album h2 {color:var(--charcoal);font-size:1.375rem;font-weight:500;margin-bottom:4px}
+@media (min-width:768px) {
+  .album #edtm figure {display:grid;grid-template-rows:1fr auto;height:100%}
+  .album #edtm a {position:relative}
+  .album #edtm img {position:absolute;inset:0;height:100%}
+  .album #graduates img {aspect-ratio:1.65;object-position:center 45%}
+}
+@media (max-width:767px) {
+  .album {grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+  .album #edtm {grid-row:auto;grid-column:span 2}
+  .album #edtm img {aspect-ratio:3/4}
+}
+@media (max-width:550px) {
+  .album {grid-template-columns:1fr}
+  .album #graduates,.album #edtm {grid-column:auto}
+  .story .album figcaption {font-size:1rem}
+}
+
 .papers {padding-left:1.3em}
 .papers li {padding-left:.25em;margin-bottom:20px}
 .papers span {display:block;font-size:1.05rem;margin-top:4px}
@@ -594,7 +638,7 @@ html:has(.viewer[open]) {overflow:hidden;scroll-behavior:auto}
   background-color:white;
   padding:clamp(20px,2.25vw,28px) clamp(18px,2.5vw,32px) clamp(36px,4.5vw,56px);
 }
-.research-page .story > section:nth-of-type(odd), .course-panel details[open] {
+.research-page .story > section:nth-of-type(odd) {
   background-color:#f8f6ea;
   background-color:color-mix(in srgb,var(--gold) 16%,white);
 }
@@ -644,36 +688,6 @@ html:has(.viewer[open]) {overflow:hidden;scroll-behavior:auto}
 .expandable details[open] summary::after {transform:translateY(3px) rotate(225deg)}
 .expandable details[open] summary,.expandable summary:hover {color:#70672e}
 .expandable summary:focus-visible {outline:3px solid var(--link);outline-offset:2px}
-/* Keep the courses inside the group leader's profile, below the portrait and bio. */
-.member.lead {flex-wrap:wrap;row-gap:0;padding-bottom:0}
-.member.lead > div {flex:1;min-width:0}
-.member.lead .course-panel {
-  width:100%;border:0;margin-top:8px;
-  /* Keep the portrait in view on direct links when there is room above the list. */
-  scroll-margin-top:clamp(1.25rem,100svh - 35rem,17rem);
-}
-.story #faculty + section {margin-top:0}
-.course-panel details[open] {
-  box-shadow:inset 4px 0 var(--ochre);
-  padding-inline:clamp(16px,2vw,26px);
-}
-.course-panel summary {color:#70672e}
-.course-panel details[open] summary {padding-right:0}
-.course-panel details summary:hover {color:#50491f}
-.course-panel summary h3 {margin:0;color:inherit;font-size:clamp(1rem,2.25vw,1.125rem);font-weight:500;text-wrap:balance}
-.course-list {container-type:inline-size;padding:4px 0 22px;font-size:1.125rem}
-.course-list h4 {margin:0 0 8px;color:#70672e;font-size:1.25rem;line-height:1.35;font-weight:550}
-.course-list ul {padding:0;list-style:none}
-.course-list li {
-  display:grid;grid-template-columns:4.25em 1fr auto;gap:0 14px;align-items:baseline;
-  border-top:1px solid var(--gold);padding-block:9px;
-}
-.course-list li span:last-child {color:var(--gray);font-size:1rem}
-.course-list p {margin:0}
-@container (width < 35em) {
-  .course-list li {grid-template-columns:4em 1fr;font-size:1rem;gap:2px 10px}
-  .course-list li span:last-child {grid-column:2}
-}
 .people-group .roster {padding-bottom:12px}
 .roster .member + .member {border-top:1px solid var(--panel);margin-top:6px;padding-top:20px}
 .member.profile {
@@ -695,7 +709,7 @@ html:has(.viewer[open]) {overflow:hidden;scroll-behavior:auto}
 }
 @media (prefers-reduced-motion:no-preference) {
   .expandable summary::after {transition:transform .23s var(--settle)}
-  .people-group details[open] .roster,.course-panel details[open] .course-list {animation:.32s var(--settle) rise}
+  .people-group details[open] .roster {animation:.32s var(--settle) rise}
 }
 
 /* Compact Android phones only. The marker is set by script.js, also on rotation. */
