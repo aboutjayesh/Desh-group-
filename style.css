@@ -693,9 +693,39 @@ html:has(.viewer[open]) {overflow:hidden;scroll-behavior:auto}
   .people-group details[open] .roster {animation:.32s var(--settle) rise}
 }
 
+/* Phone masthead, including landscape. Keep the utility links below the
+   institute when the browser doesn't move them into the menu and search bar. */
+.phone-only {display:none}
+@media (max-width:599px), (max-width:1023px) and (max-height:599px) and (any-pointer:coarse) {
+  .mast {
+    display:flex;flex-direction:column;gap:0;min-height:0;padding-block:18px 0;
+    text-align:center;
+  }
+  .mast-logo {
+    width:min(100%,26rem);grid-template-columns:minmax(0,1fr);place-items:center;row-gap:10px;
+  }
+  .brand-mark {width:min(68%,15.5rem)}
+  .brand-name {
+    display:block;font-size:clamp(.8125rem,4.5cqi,1.125rem);line-height:1.2;
+    text-box:normal;margin:0;text-wrap:balance;
+  }
+  .brand-name br,.mast .institute-full {display:none}
+  .mast .institute-short {display:block}
+  .mast .institute {
+    display:flex;align-self:center;align-items:center;min-height:48px;
+    max-width:none;margin:0;font-size:clamp(.875rem,4vw,1rem);
+  }
+  .mast .utilities {align-self:center;flex-direction:row;align-items:center;padding-bottom:15px}
+}
+@media (max-height:480px) and (max-width:1023px) and (any-pointer:coarse) and (orientation:landscape) {
+  .mast {padding-top:8px}
+  .mast-logo {row-gap:5px}
+  .brand-mark {width:min(55%,9rem)}
+  .brand-name {font-size:min(4.5cqi,1rem)}
+}
+
 /* Compact Android phones only. The marker is set by script.js, also on rotation. */
 .android-phone {
-  --mast-height:clamp(80px,22vw,96px);
   --nav-row-height:max(52px,3.25rem);
   --gutter:clamp(16px,5vw,24px);
   scroll-padding-top:var(--nav-row-height);
@@ -703,22 +733,10 @@ html:has(.viewer[open]) {overflow:hidden;scroll-behavior:auto}
 }
 .android-phone :is(button,summary,.side a,.navigation a) {touch-action:manipulation}
 .android-phone :is(button,summary,.side a,.navigation a,.profile-bio a) {min-height:48px;min-width:48px}
-.android-phone .mast {
-  grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr;
-  height:var(--mast-height);min-height:0;padding-block:0;gap:12px;align-items:center;
-}
-.android-phone .mast .mast-logo {
-  grid-area:1/1;justify-self:start;width:min(100%,349px);min-height:48px;
-}
-.android-phone .institute {
-  grid-area:1/2;align-self:center;display:flex;align-items:center;min-height:48px;
-  font-size:clamp(.8125rem,3.5vw,1rem);margin:0;
-}
-.android-phone .institute-full {display:none}
-.android-phone .institute-short {display:block;white-space:nowrap}
-.android-phone body > header:not(.nameplate) {
-  position:sticky;top:calc(-1 * var(--mast-height));z-index:6;
-}
+/* Pin only the navigation as the variable-height masthead scrolls away.
+   Join us keeps its existing sticky header inside the photo section. */
+.android-phone body > header:not(.nameplate) {display:contents}
+.android-phone body > header > .navigation {position:sticky;top:0;z-index:6}
 .android-phone:has(.join-intro) {scroll-padding-top:0}
 .android-phone .navigation > .container {
   display:flex;justify-content:space-between;align-items:center;padding-inline:calc(var(--gutter) - 8px);
@@ -839,10 +857,6 @@ html:has(.viewer[open]) {overflow:hidden;scroll-behavior:auto}
 .android-phone .viewer[open] {height:100dvh}
 .android-phone .caption {padding-block:16px}
 .android-phone :is(.highlights,.viewer img) {touch-action:pan-y pinch-zoom}
-@media (max-height:480px) and (orientation:landscape) {
-  .android-phone {--mast-height:74px}
-  .android-phone .mast .mast-logo {width:min(100%,305px)}
-}
 @keyframes phone-drawer-in {from {transform:translateX(-100%)}}
 @media (prefers-reduced-motion:no-preference) {
   .android-phone .phone-drawer[open] .drawer-sheet {animation:260ms var(--settle) phone-drawer-in}
