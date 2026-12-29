@@ -83,7 +83,7 @@ header ul {padding:0;list-style:none}
 .brand-mark img {position:absolute;max-width:none;width:115.97%;left:-3%;top:-23.7%}
 /* Align the second line's baseline with the lower edge of the DESH mark. */
 .brand-name {
-  font-size:4.9cqi;font-weight:550;line-height:1.06;letter-spacing:-.01em;
+  font-size:3.92cqi;font-weight:550;line-height:1.06;letter-spacing:-.01em;
   text-box:trim-end cap alphabetic;
 }
 @supports not (text-box:trim-end cap alphabetic) {
