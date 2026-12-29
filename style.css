@@ -307,6 +307,10 @@ footer.showing-note::after,footer.showing-note .phone-orbit {opacity:0}
 
 .story .gallery {display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:22px}
 .story .gallery figure {margin:0}
+/* Equal heights for the 16:9 group photo and 3:4 portrait, without cropping. */
+.story .dinner-pair {grid-template-columns:minmax(0,64fr) minmax(0,27fr)}
+.story .dinner-pair img,.story #icee img {width:auto}
+.story #icee figcaption {text-wrap:balance}
 .news-photo img {max-width:min(300px,100%)}
 
 .papers {padding-left:1.3em}
@@ -338,6 +342,9 @@ body:has(.join-intro) {overflow-anchor:none}
 .photo-track figure a {display:block;cursor:zoom-in}
 .photo-track figure a:focus-visible {outline-offset:-4px;outline-color:white}
 .photo-track figure img {width:100%;aspect-ratio:1.45;object-fit:cover}
+.photo-track #annual-dinner img {object-fit:contain;background:var(--navy)}
+.photo-track #dinner-table img {object-position:50% 23%}
+.photo-track #icee img {object-position:50% 10%}
 .photo-track #edtm img {object-position:50% 38%}
 .photo-track figcaption {
   padding:14px clamp(18px,1.7vw,32px) 16px;color:var(--ink);
