@@ -71,19 +71,27 @@ header ul {padding:0;list-style:none}
   min-height:125px;padding-block:12px;align-items:center;align-content:center;
 }
 .mast-logo {
-  grid-area:1/1/3/2;justify-self:start;width:min(100%,29.5rem);
-  display:flex;align-items:center;gap:3.5%;container-type:inline-size;
+  grid-area:1/1/3/2;justify-self:start;width:min(100%,31.5rem);
+  display:grid;grid-template-columns:45% 1fr;column-gap:.4%;container-type:inline-size;
+  align-items:end;align-content:center;
 }
 /* Frame the artwork inside the unequal white margins of the supplied WebP. */
 .brand-mark {
-  position:relative;overflow:hidden;flex:none;width:48%;aspect-ratio:1766/506;
+  position:relative;overflow:hidden;aspect-ratio:1766/506;width:100%;
   mix-blend-mode:multiply;
 }
 .brand-mark img {position:absolute;max-width:none;width:115.97%;left:-3%;top:-23.7%}
-.brand-name {font-size:clamp(.75rem,3.98cqi,1.1875rem);font-weight:550;line-height:1.16;letter-spacing:-.01em}
-@container (width < 15rem) {
+/* Align the second line's baseline with the lower edge of the DESH mark. */
+.brand-name {
+  font-size:4.9cqi;font-weight:550;line-height:1.06;letter-spacing:-.01em;
+  text-box:trim-end cap alphabetic;
+}
+@supports not (text-box:trim-end cap alphabetic) {
+  .brand-name {margin-bottom:-.18em}
+}
+@container (width < 12.75rem) {
   .brand-name {display:none}
-  .brand-mark {width:min(100%,11rem)}
+  .brand-mark {grid-column:1/-1;width:min(100%,11rem)}
 }
 .nameplate :focus-visible {outline:3px solid var(--link);outline-offset:4px}
 .institute {
