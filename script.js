@@ -931,7 +931,7 @@
         wheel.replaceChildren();
         for (let i = 0; i < count; i++) {
           const mark = svg('use');
-          mark.setAttribute('href', 'assets/img/desh-circuit.svg?v=corner-1#' + symbols[i % symbols.length]);
+          mark.setAttribute('href', 'assets/img/desh-circuit.svg?v=sky-25#' + symbols[i % symbols.length]);
           wheel.append(mark);
         }
       }
